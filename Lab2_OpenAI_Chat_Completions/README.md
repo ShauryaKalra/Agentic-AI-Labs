@@ -19,7 +19,7 @@ Set `LLM_MODEL` to use another model. Do not send confidential information in te
 ## Files
 | File | What it holds |
 |---|---|
-| [Lab2_OpenAI_Chat_Completions.ipynb](Lab2_OpenAI_Chat_Completions.ipynb) | Notebook to run in Google Colab |
+| [Lab2_OpenAI_Chat_Completions.ipynb](Lab2_OpenAI_Chat_Completions.ipynb) | Notebook to run in Google Colab, saved with outputs from the 1 December run |
 | [chat_assistant.py](chat_assistant.py) | The same code as a script and importable module |
 | [test_chat_assistant.py](test_chat_assistant.py) | Offline tests with a fake client, no key or network needed |
 | [requirements.txt](requirements.txt) | Dependencies |
