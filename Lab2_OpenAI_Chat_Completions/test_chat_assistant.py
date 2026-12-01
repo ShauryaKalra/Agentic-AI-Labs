@@ -120,3 +120,11 @@ def test_missing_key_gives_clear_error(monkeypatch):
 def test_key_read_from_environment(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     assert ca.get_api_key() == "sk-test"
+
+
+def test_base_url_is_optional_and_configurable(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    assert "api.openai.com" in str(ca.make_client().base_url)
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://example.test/v1/")
+    assert "example.test" in str(ca.make_client().base_url)

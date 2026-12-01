@@ -67,7 +67,11 @@ def get_api_key() -> str:
 def make_client() -> OpenAI:
     """Create an OpenAI client with a timeout. Built-in retries are turned off
     because this lab handles retries itself so the logic is visible."""
-    return OpenAI(api_key=get_api_key(), timeout=30.0, max_retries=0)
+    # OPENAI_BASE_URL is optional. Leave it unset to use OpenAI. Set it to use another
+    # OpenAI-compatible provider, for example Google Gemini:
+    #   https://generativelanguage.googleapis.com/v1beta/openai/
+    return OpenAI(api_key=get_api_key(), base_url=os.environ.get("OPENAI_BASE_URL") or None,
+                  timeout=30.0, max_retries=0)
 
 # %% [markdown]
 # ## 3. Calling the API safely (exception handling)

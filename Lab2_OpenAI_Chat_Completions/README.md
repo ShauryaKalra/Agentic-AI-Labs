@@ -10,7 +10,7 @@ Build an AI study assistant in Python on top of the OpenAI Chat Completions API,
 |---|---|
 | [Lab2_OpenAI_Chat_Completions.ipynb](Lab2_OpenAI_Chat_Completions.ipynb) | The notebook to run in Google Colab (explanations plus code plus tests) |
 | [chat_assistant.py](chat_assistant.py) | The same code as a script and importable module (the notebook is generated from it) |
-| [test_chat_assistant.py](test_chat_assistant.py) | 11 offline tests using a fake client, no key or network needed |
+| [test_chat_assistant.py](test_chat_assistant.py) | 12 offline tests using a fake client, no key or network needed |
 | [requirements.txt](requirements.txt) | Dependencies |
 | `.env.example` | Names of the environment variables, without any real key |
 | `outputs/` | Screenshots of the notebook output |
@@ -21,6 +21,16 @@ Build an AI study assistant in Python on top of the OpenAI Chat Completions API,
 3. **Single turn** (`single_turn`): system prompt plus one question. No memory.
 4. **Multi turn with memory** (`ChatSession`): the API is stateless, so the session keeps the list of messages and sends it every time. Memory is a sliding window (`max_messages`), so the system prompt is always kept and old messages drop off to control cost and context size. `reset()` clears memory.
 5. **Chat loop** (`chat_loop`): interactive terminal chat with `reset` and `quit`.
+
+## Using Gemini (or another OpenAI-compatible provider)
+The code uses the `openai` library, so it also works with providers that expose an OpenAI-compatible endpoint. For Google Gemini, create a key in Google AI Studio and set:
+```bash
+export OPENAI_API_KEY='your-gemini-key'
+export OPENAI_BASE_URL='https://generativelanguage.googleapis.com/v1beta/openai/'
+export OPENAI_MODEL='gemini-2.0-flash'   # use a model name your key can access
+```
+In Colab, keep the secret name `OPENAI_API_KEY` and set the other two with `os.environ[...] = ...` in a cell before running the rest.
+Provider used for the results below: `[[FILL IN: OpenAI or Gemini and model name]]`
 
 ## Execution procedure
 
@@ -58,7 +68,7 @@ Paste screenshots into `outputs/` after running on your own key, then fill in:
 | D | `outputs/testD.png` | FILL IN |
 | E | `outputs/testE.png` | FILL IN |
 
-Verified so far: the 11 offline unit tests pass, and test D returned "Authentication failed. Check that your API key is correct." against the live API. Tests A, B, C and E need a real key and have not been run yet.
+Verified so far: the 12 offline unit tests pass, and test D returned "Authentication failed. Check that your API key is correct." against the live API. Tests A, B, C and E need a real key and have not been run yet.
 
 ## Learning outcomes
 - The Chat Completions API is stateless, memory is just the message list you resend.
