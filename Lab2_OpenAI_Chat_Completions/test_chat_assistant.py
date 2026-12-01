@@ -15,22 +15,29 @@ class FakeClient:
 
     def __init__(self, outcomes):
         self.outcomes = list(outcomes)
-        self.calls = []  # the messages list from each call
+        self.calls = []     # the messages list from each call
+        self.requests = []  # every argument from each call
         self.chat = self
         self.completions = self
 
-    def create(self, model, messages, temperature, max_tokens):
-        self.calls.append(list(messages))
+    def create(self, **kwargs):
+        self.calls.append(list(kwargs["messages"]))
+        self.requests.append(kwargs)
         outcome = self.outcomes.pop(0)
         if isinstance(outcome, Exception):
             raise outcome
         msg = type("M", (), {"content": outcome})
-        choice = type("C", (), {"message": msg})
+        choice = type("C", (), {"message": msg, "finish_reason": "stop"})
         return type("R", (), {"choices": [choice]})
 
 
-def _response(status):
-    return httpx.Response(status, request=httpx.Request("POST", "https://api.openai.com/v1/x"))
+def _error(cls, status, text="boom"):
+    request = httpx.Request("POST", "https://example.test/v1/chat/completions")
+    return cls(text, response=httpx.Response(status, request=request), body=None)
+
+
+def _ask(client, **kwargs):
+    return ca.safe_completion(client, [{"role": "user", "content": "x"}], **kwargs)
 
 
 @pytest.fixture(autouse=True)
@@ -50,20 +57,25 @@ def test_session_remembers_earlier_turns():
     s = ca.ChatSession(fake)
     s.send("q1")
     s.send("q2")
-    roles = [m["role"] for m in fake.calls[1]]
-    assert roles == ["system", "user", "assistant", "user"]
+    assert [m["role"] for m in fake.calls[1]] == ["system", "user", "assistant", "user"]
     assert fake.calls[1][1]["content"] == "q1"
 
 
-def test_memory_window_drops_old_messages_but_keeps_system():
-    fake = FakeClient(["a"] * 4)
-    s = ca.ChatSession(fake, max_messages=2)
+def test_memory_window_keeps_system_and_last_turn_only():
+    fake = FakeClient(["a1", "a2", "a3", "a4"])
+    s = ca.ChatSession(fake, max_turns=1)
     for q in ["q1", "q2", "q3", "q4"]:
         s.send(q)
-    last = fake.calls[-1]
-    assert last[0]["role"] == "system"
-    assert len(last) == 3  # system + 2 most recent messages
-    assert last[-1]["content"] == "q4"
+    assert [m["content"] for m in fake.calls[-1][1:]] == ["q3", "a3", "q4"]
+    assert fake.calls[-1][0]["role"] == "system"
+
+
+def test_zero_turns_means_no_memory():
+    fake = FakeClient(["a1", "a2"])
+    s = ca.ChatSession(fake, max_turns=0)
+    s.send("q1")
+    s.send("q2")
+    assert len(fake.calls[1]) == 2
 
 
 def test_reset_clears_history():
@@ -73,58 +85,93 @@ def test_reset_clears_history():
     assert s.history == []
 
 
+def test_empty_input_is_rejected_without_an_api_call():
+    fake = FakeClient([])
+    with pytest.raises(ca.ChatError, match="type a question"):
+        ca.single_turn(fake, "   ")
+    assert fake.calls == []
+
+
+def test_empty_reply_is_reported():
+    with pytest.raises(ca.ChatError, match="no text"):
+        _ask(FakeClient([""]))
+
+
 def test_retries_rate_limit_then_succeeds():
-    fake = FakeClient([openai.RateLimitError("slow down", response=_response(429), body=None), "ok"])
-    assert ca.safe_completion(fake, [{"role": "user", "content": "x"}]) == "ok"
+    fake = FakeClient([_error(openai.RateLimitError, 429), "ok"])
+    assert _ask(fake) == "ok"
     assert len(fake.calls) == 2
 
 
 def test_gives_up_after_max_retries():
     err = openai.APIConnectionError(request=httpx.Request("POST", "https://x"))
-    fake = FakeClient([err, err, err])
+    fake = FakeClient([err] * 4)
     with pytest.raises(ca.ChatError, match="Gave up"):
-        ca.safe_completion(fake, [{"role": "user", "content": "x"}])
-    assert len(fake.calls) == 3
+        _ask(fake)
+    assert len(fake.calls) == 4
 
 
-def test_auth_error_is_not_retried():
-    fake = FakeClient([openai.AuthenticationError("bad key", response=_response(401), body=None)])
-    with pytest.raises(ca.ChatError, match="Authentication"):
-        ca.safe_completion(fake, [{"role": "user", "content": "x"}])
+def test_server_error_is_retried():
+    fake = FakeClient([_error(openai.InternalServerError, 500), "fine"])
+    assert _ask(fake) == "fine"
+
+
+@pytest.mark.parametrize("error, message", [
+    (_error(openai.AuthenticationError, 401), "Authentication"),
+    (_error(openai.BadRequestError, 400, "API key not valid"), "Authentication"),
+    (_error(openai.BadRequestError, 400, "bad field"), "bad request"),
+    (_error(openai.NotFoundError, 404), "not found"),
+    (_error(openai.PermissionDeniedError, 403), "403"),
+])
+def test_our_mistakes_are_not_retried(error, message):
+    fake = FakeClient([error])
+    with pytest.raises(ca.ChatError, match=message):
+        _ask(fake)
     assert len(fake.calls) == 1
 
 
-def test_server_error_is_retried_but_client_error_is_not():
-    ok = FakeClient([openai.InternalServerError("boom", response=_response(500), body=None), "fine"])
-    assert ca.safe_completion(ok, [{"role": "user", "content": "x"}]) == "fine"
-    nf = FakeClient([openai.NotFoundError("nope", response=_response(404), body=None)])
-    with pytest.raises(ca.ChatError, match="404"):
-        ca.safe_completion(nf, [{"role": "user", "content": "x"}])
-    assert len(nf.calls) == 1
+def test_wrong_gemini_key_found_in_raw_response_body():
+    request = httpx.Request("POST", "https://example.test/v1/chat/completions")
+    body = [{"error": {"code": 400, "message": "API key not valid."}}]
+    response = httpx.Response(400, request=request, json=body)
+    error = openai.BadRequestError("Error code: 400", response=response, body=body)
+    with pytest.raises(ca.ChatError, match="Authentication"):
+        _ask(FakeClient([error]))
 
 
 def test_failed_send_does_not_pollute_history():
-    err = openai.AuthenticationError("bad key", response=_response(401), body=None)
-    s = ca.ChatSession(FakeClient([err]))
+    s = ca.ChatSession(FakeClient([_error(openai.AuthenticationError, 401)]))
     with pytest.raises(ca.ChatError):
         s.send("q")
     assert s.history == []
 
 
+@pytest.mark.parametrize("provider", ["gemini", "openai"])
+def test_each_provider_uses_its_own_key_and_server(provider, monkeypatch):
+    config = ca.PROVIDERS[provider]
+    monkeypatch.setenv(config["key_name"], "test-key")
+    client = ca.make_client(provider)
+    assert str(client.base_url).rstrip("/") == config["base_url"].rstrip("/")
+    assert client.api_key == "test-key"
+
+
+def test_provider_extras_are_sent():
+    fake = FakeClient(["ok"])
+    _ask(fake, provider="openai")
+    assert fake.requests[0]["reasoning_effort"] == "none"
+    assert "max_completion_tokens" in fake.requests[0]
+
+
 def test_missing_key_gives_clear_error(monkeypatch):
-    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
-    with pytest.raises(RuntimeError, match="OPENAI_API_KEY"):
-        ca.get_api_key()
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="GEMINI_API_KEY"):
+        ca.get_api_key("gemini")
 
 
-def test_key_read_from_environment(monkeypatch):
-    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
-    assert ca.get_api_key() == "sk-test"
-
-
-def test_base_url_is_optional_and_configurable(monkeypatch):
-    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
-    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
-    assert "api.openai.com" in str(ca.make_client().base_url)
-    monkeypatch.setenv("OPENAI_BASE_URL", "https://example.test/v1/")
-    assert "example.test" in str(ca.make_client().base_url)
+def test_results_file_is_written(tmp_path, monkeypatch):
+    monkeypatch.setattr(ca, "RESULTS", [])
+    ca.ask(lambda q: "reply", "question")
+    path = tmp_path / "outputs" / "r.md"
+    ca.save_results(str(path))
+    text = path.read_text(encoding="utf-8")
+    assert "question" in text and "reply" in text
