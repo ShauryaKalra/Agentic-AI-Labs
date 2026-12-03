@@ -1,0 +1,51 @@
+digraph agent {
+  graph [rankdir=TB, bgcolor="#FBF6EE", pad=0.5, nodesep=0.55, ranksep=0.6, fontname="Helvetica",
+         labelloc=t, fontsize=22, fontcolor="#2B2118",
+         label=<<B>Personal Expense Agent</B><BR/><FONT POINT-SIZE="13" COLOR="#6F5E4E">one set of native functions, two ways to run them</FONT><BR/> >];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12, color="#2B2118",
+         fillcolor="#FFFFFF", fontcolor="#2B2118", penwidth=1.2, margin="0.2,0.12"];
+  edge  [fontname="Helvetica", fontsize=10.5, color="#2B2118", fontcolor="#6F5E4E", penwidth=1.2, arrowsize=0.8];
+
+  user [label="User\nnatural-language question", fillcolor="#2B2118", fontcolor="#FBF6EE"];
+
+  subgraph cluster_fc {
+    label=<<B>Activity 3: function calling</B>>; labeljust=l; fontsize=14; fontcolor="#C4572B";
+    style="rounded,dashed"; color="#C4572B"; penwidth=1.5;
+    agent  [label=<<B>ExpenseAgent</B><BR/><FONT POINT-SIZE="10">input check, sliding-window memory,<BR/>loop with max_steps</FONT>>, fillcolor="#F6DCCB"];
+    call   [label=<<B>call_model</B><BR/><FONT POINT-SIZE="10">OpenAI SDK, retries, backoff,<BR/>friendly errors</FONT>>, fillcolor="#F6DCCB"];
+    llm    [label=<<B>LLM on Groq</B><BR/><FONT POINT-SIZE="10">openai/gpt-oss-120b<BR/>reads the JSON schemas,<BR/>picks a function and arguments</FONT>>, fillcolor="#D9A441"];
+    exec   [label=<<B>execute_tool</B><BR/><FONT POINT-SIZE="10">checks name, JSON and numbers,<BR/>never raises</FONT>>, fillcolor="#F6DCCB"];
+  }
+
+  subgraph cluster_sk {
+    label=<<B>Activity 4: Semantic Kernel</B>>; labeljust=l; fontsize=14; fontcolor="#5F7F67";
+    style="rounded,dashed"; color="#5F7F67"; penwidth=1.5;
+    kernel [label=<<B>Kernel</B><BR/><FONT POINT-SIZE="10">kernel.invoke()</FONT>>, fillcolor="#DCE7DD"];
+    plugin [label=<<B>ExpensePlugin</B><BR/><FONT POINT-SIZE="10">native functions as a plugin</FONT>>, fillcolor="#DCE7DD"];
+    sem    [label=<<B>Semantic function</B><BR/><FONT POINT-SIZE="10">prompt template: interpret</FONT>>, fillcolor="#DCE7DD"];
+    llm2   [label=<<B>LLM on Groq</B><BR/><FONT POINT-SIZE="10">writes the interpretation</FONT>>, fillcolor="#D9A441"];
+    report [label=<<B>Final report</B><BR/><FONT POINT-SIZE="10">calculated numbers + interpretation</FONT>>, fillcolor="#DCE7DD"];
+  }
+
+  native [label=<<B>Native Python functions</B><BR/><FONT POINT-SIZE="10">calculate_total_expenses · identify_top_expense<BR/>calculate_savings · calculate_remaining_budget<BR/>validation raises InvalidInput</FONT>>,
+          fillcolor="#6B3E5B", fontcolor="#FBF6EE", color="#6B3E5B"];
+  answer [label="Final answer to the user", fillcolor="#2B2118", fontcolor="#FBF6EE"];
+
+  user -> agent [label="question"];
+  agent -> call [label="messages + tools"];
+  call -> llm [label="request"];
+  llm -> call [label="tool_calls", style=dashed, constraint=false];
+  call -> exec [label="function name + JSON arguments"];
+  exec -> native [label="runs"];
+  native -> exec [label="result or error", style=dashed, constraint=false];
+  exec -> agent [label="role: tool", style=dashed, constraint=false];
+  agent -> answer [label="final text"];
+
+  user -> kernel [label="income, expenses, budget", style=dotted];
+  kernel -> plugin;
+  plugin -> native [label="kernel.invoke()"];
+  kernel -> sem [label="kernel.invoke()"];
+  sem -> llm2;
+  llm2 -> report;
+  plugin -> report [style=dashed, label="numbers"];
+}
