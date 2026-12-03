@@ -93,7 +93,7 @@ Live run on Groq with `openai/gpt-oss-120b`. The full log is in [outputs/test_re
 | 4. Missing information | Called nothing, asked for income and total spent | Pass |
 | 5. Out of scope | Declined the mutual fund question in one sentence and listed what it can do | Pass |
 
-Screenshots: [scenario 1](outputs/scenario_1.png), [scenarios 2 and 3](outputs/scenarios_2_3.png), [scenarios 4 and 5](outputs/scenarios_4_5.png), [Semantic Kernel report](outputs/semantic_kernel_report.png).
+Screenshots: [connection check](outputs/activity1_connection.png), [sample interaction](outputs/activity3_sample_interaction.png), [native functions and report through Semantic Kernel](outputs/activity4_semantic_kernel.png), [scenario 1](outputs/scenario_1.png), [scenarios 2 and 3](outputs/scenarios_2_3.png), [scenarios 4 and 5](outputs/scenarios_4_5.png), [Semantic Kernel report](outputs/semantic_kernel_report.png).
 
 The Semantic Kernel report ran both parts: the native functions gave the numbers through `kernel.invoke()`, and the semantic function wrote the interpretation. The negative income case was caught and returned as a handled error.
 
