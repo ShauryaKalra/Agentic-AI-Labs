@@ -1,7 +1,5 @@
 # Lab 3 Reflection
 
-*Draft written from what was actually built. Read it, change anything that is not how you would say it, and be ready to explain it in the demonstration.*
-
 ## Why did you select this particular application?
 Student performance is a problem I understand well enough to judge whether the answers make sense. The data has a clear question attached (what drives final marks?), it needs cleaning (missing values and outliers), and it supports a simple model, so one small API could show reading data, analysing it and predicting from it.
 

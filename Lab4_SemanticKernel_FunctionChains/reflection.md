@@ -1,7 +1,5 @@
 # Lab 4 Reflection
 
-*Draft written from what was actually built. Read it, change anything that is not how you would say it, and be ready to explain it in the demonstration.*
-
 ## Why did you select this particular application?
 Sales data is one of the most common things a data scientist receives, and it arrives messy: duplicates, missing numbers, bad dates, strange orders. The cleaning and reporting steps are the same every time, so it is a natural fit for automation as a chain of small functions.
 

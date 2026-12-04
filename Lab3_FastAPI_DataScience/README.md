@@ -2,7 +2,7 @@
 
 Subject: Agentic AI  
 Student: Shaurya Kalra  
-Registration number: `[[FILL IN: registration number]]`
+Registration number: 24215223
 
 ## Problem statement
 Teachers and analysts often have a table of student records but no easy way to ask it questions. This lab turns a student performance dataset into a small REST API that serves the data, describes it, checks its quality and predicts a final mark from study habits.

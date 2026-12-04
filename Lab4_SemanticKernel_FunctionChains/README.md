@@ -2,7 +2,7 @@
 
 Subject: Agentic AI  
 Student: Shaurya Kalra  
-Registration number: `[[FILL IN: registration number]]`
+Registration number: 24215223
 
 ## Problem statement
 A data scientist who receives a raw sales file repeats the same chores every time: load it, check it, fix it, calculate revenue, look for strange orders, write a summary. Doing this by hand is slow and easy to get wrong. This lab automates it as a **function chain** built from reusable Python functions registered as **Microsoft Semantic Kernel** plugins and run through a **service wrapper**.
