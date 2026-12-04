@@ -1,0 +1,770 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Student Performance Analysis API",
+    "description": "A small data science API: browse a student dataset, get descriptive statistics, find missing values and outliers, grade a list of marks, and predict final marks with a linear regression trained on the dataset.\n\nThe dataset is synthetic (generated with a fixed seed), not real students.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Welcome",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Home  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "General"
+        ],
+        "summary": "Health check",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students": {
+      "get": {
+        "tags": [
+          "Dataset"
+        ],
+        "summary": "List students with optional filters",
+        "operationId": "list_students_students_get",
+        "parameters": [
+          {
+            "name": "course",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Exact course name, e.g. Statistics",
+              "title": "Course"
+            },
+            "description": "Exact course name, e.g. Statistics"
+          },
+          {
+            "name": "min_marks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keep students with final marks >= this",
+              "title": "Min Marks"
+            },
+            "description": "Keep students with final marks >= this"
+          },
+          {
+            "name": "max_marks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 100,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Keep students with final marks <= this",
+              "title": "Max Marks"
+            },
+            "description": "Keep students with final marks <= this"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Students Students Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/students/{student_id}": {
+      "get": {
+        "tags": [
+          "Dataset"
+        ],
+        "summary": "Get one student",
+        "operationId": "get_student_students__student_id__get",
+        "parameters": [
+          {
+            "name": "student_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Student Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Student Students  Student Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": [
+          "Dataset"
+        ],
+        "summary": "Descriptive statistics",
+        "operationId": "stats_stats_get",
+        "parameters": [
+          {
+            "name": "column",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "One numeric column; leave empty for all",
+              "title": "Column"
+            },
+            "description": "One numeric column; leave empty for all"
+          },
+          {
+            "name": "course",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Restrict to one course",
+              "title": "Course"
+            },
+            "description": "Restrict to one course"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Stats Stats Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quality": {
+      "get": {
+        "tags": [
+          "Dataset"
+        ],
+        "summary": "Missing values and outliers in the dataset",
+        "operationId": "data_quality_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Data Quality Quality Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/correlations": {
+      "get": {
+        "tags": [
+          "Dataset"
+        ],
+        "summary": "Correlation of each feature with final marks",
+        "operationId": "correlations_correlations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Correlations Correlations Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analyze/marks": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Analyse a list of marks",
+        "operationId": "analyze_marks_analyze_marks_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarksRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarksAnalysis"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/detect/outliers": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Detect outliers in your own numbers",
+        "operationId": "detect_outliers_detect_outliers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlierRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Detect Outliers Detect Outliers Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Predict final marks",
+        "operationId": "predict_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/model": {
+      "get": {
+        "tags": [
+          "Dataset"
+        ],
+        "summary": "Details of the prediction model",
+        "operationId": "model_info_model_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Model Info Model Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MarksAnalysis": {
+        "properties": {
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "median": {
+            "type": "number",
+            "title": "Median"
+          },
+          "std_dev": {
+            "type": "number",
+            "title": "Std Dev"
+          },
+          "minimum": {
+            "type": "number",
+            "title": "Minimum"
+          },
+          "maximum": {
+            "type": "number",
+            "title": "Maximum"
+          },
+          "pass_rate_percent": {
+            "type": "number",
+            "title": "Pass Rate Percent"
+          },
+          "grade_distribution": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Grade Distribution"
+          },
+          "performance_summary": {
+            "type": "string",
+            "title": "Performance Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "count",
+          "mean",
+          "median",
+          "std_dev",
+          "minimum",
+          "maximum",
+          "pass_rate_percent",
+          "grade_distribution",
+          "performance_summary"
+        ],
+        "title": "MarksAnalysis"
+      },
+      "MarksRequest": {
+        "properties": {
+          "marks": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "minItems": 1,
+            "title": "Marks",
+            "description": "Marks out of 100."
+          },
+          "pass_mark": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Pass Mark",
+            "description": "Marks needed to pass.",
+            "default": 50
+          }
+        },
+        "type": "object",
+        "required": [
+          "marks"
+        ],
+        "title": "MarksRequest",
+        "example": {
+          "marks": [
+            78,
+            92,
+            45,
+            67,
+            88,
+            54,
+            39,
+            71
+          ],
+          "pass_mark": 50
+        }
+      },
+      "OutlierRequest": {
+        "properties": {
+          "values": {
+            "items": {
+              "type": "number"
+            },
+            "type": "array",
+            "maxItems": 10000,
+            "minItems": 4,
+            "title": "Values",
+            "description": "At least 4 numbers."
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "iqr",
+              "zscore"
+            ],
+            "title": "Method",
+            "description": "Detection method.",
+            "default": "iqr"
+          },
+          "threshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Threshold",
+            "description": "IQR factor (default 1.5) or z-score cut (default 3)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "values"
+        ],
+        "title": "OutlierRequest",
+        "example": {
+          "method": "iqr",
+          "values": [
+            52,
+            55,
+            58,
+            61,
+            60,
+            57,
+            59,
+            140
+          ]
+        }
+      },
+      "PredictRequest": {
+        "properties": {
+          "study_hours_per_week": {
+            "type": "number",
+            "maximum": 80.0,
+            "minimum": 0.0,
+            "title": "Study Hours Per Week"
+          },
+          "attendance_percent": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Attendance Percent"
+          },
+          "previous_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Previous Score"
+          }
+        },
+        "type": "object",
+        "required": [
+          "study_hours_per_week",
+          "attendance_percent",
+          "previous_score"
+        ],
+        "title": "PredictRequest",
+        "example": {
+          "attendance_percent": 85,
+          "previous_score": 70,
+          "study_hours_per_week": 15
+        }
+      },
+      "PredictResponse": {
+        "properties": {
+          "predicted_final_marks": {
+            "type": "number",
+            "title": "Predicted Final Marks"
+          },
+          "predicted_grade": {
+            "type": "string",
+            "title": "Predicted Grade"
+          },
+          "model_r_squared": {
+            "type": "number",
+            "title": "Model R Squared"
+          },
+          "model_rmse": {
+            "type": "number",
+            "title": "Model Rmse"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predicted_final_marks",
+          "predicted_grade",
+          "model_r_squared",
+          "model_rmse",
+          "note"
+        ],
+        "title": "PredictResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "General",
+      "description": "Welcome and health check."
+    },
+    {
+      "name": "Dataset",
+      "description": "Read the student dataset (GET)."
+    },
+    {
+      "name": "Custom actions",
+      "description": "Data science actions (POST)."
+    }
+  ]
+}
