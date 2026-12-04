@@ -4,27 +4,27 @@
   "function": "load_data",
   "ok": true,
   "error": "",
-  "seconds": 0.0003402090005693026
+  "seconds": 0.0005833339964738116
  },
  {
   "plugin": "DataPrep",
   "function": "clean_data",
   "ok": true,
   "error": "",
-  "seconds": 0.002292625002155546
+  "seconds": 0.001586624995979946
  },
  {
   "plugin": "Analysis",
   "function": "calculate_revenue",
   "ok": true,
   "error": "",
-  "seconds": 0.0004183749988442287
+  "seconds": 0.00043208299757679924
  },
  {
   "plugin": "Report",
   "function": "generate_summary",
   "ok": true,
   "error": "",
-  "seconds": 0.0008710410038474947
+  "seconds": 0.0010562919997028075
  }
 ]

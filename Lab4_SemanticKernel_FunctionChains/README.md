@@ -143,7 +143,7 @@ The flagged run shows why outliers matter: the 4 extreme orders alone are worth 
 | Unknown plugin or function | Rejected before any step runs |
 | Garbage passed as data | `Input is not valid JSON` |
 
-**Manual versus chain:** calling the same six functions by hand and through the kernel gave an identical report. Timing was about 14.5 ms by hand and 15 ms through the kernel, so Semantic Kernel adds almost no cost. What the chain adds is not speed: the order is fixed, errors are caught and located, intermediate results are saved, and a run needs one call instead of six hand wired ones.
+**Manual versus chain:** calling the same six functions by hand and through the kernel gave an identical report. Timing was about 14.5 ms by hand and 15 ms through the kernel on one run, and 9.6 ms and 9.2 ms on another (timings change with the machine and the run), so Semantic Kernel adds almost no cost. What the chain adds is not speed: the order is fixed, errors are caught and located, intermediate results are saved, and a run needs one call instead of six hand wired ones.
 
 ## Limitations
 - The whole table travels as JSON between steps. That is fine for thousands of rows but would be slow for millions.
