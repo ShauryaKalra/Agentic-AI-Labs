@@ -1,0 +1,7 @@
+order_id,date,region,product,quantity,unit_price
+T001,2024-03-01,North,Phone,2,22000
+T002,2024-03-02,South,Laptop,1,55000
+T003,2024-03-03,East,Headphones,4,2500
+T004,2024-03-04,West,Keyboard,3,1500
+T005,2024-03-05,north,Phone,1,22000
+T006,2024-03-06,South,Monitor,2,12000
