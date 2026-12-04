@@ -10,7 +10,7 @@ from typing import Literal, Optional
 
 import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Path as PathParam, Query
 from pydantic import BaseModel, Field, field_validator
 
 DATA_PATH = Path(__file__).parent / "data" / "students.csv"
@@ -27,10 +27,16 @@ app = FastAPI(
     ),
     version="1.0.0",
     openapi_tags=[
-        {"name": "General", "description": "Welcome and health check."},
-        {"name": "Dataset", "description": "Read the student dataset (GET)."},
-        {"name": "Custom actions", "description": "Data science actions (POST)."},
+        {"name": "General", "description": "Start here: a welcome message and a check that the API is alive."},
+        {"name": "Dataset", "description": "LOOK at the data (GET). Nothing you send is changed or saved."},
+        {"name": "Custom actions", "description": "DO something with data you send (POST). Click Try it out, edit the example, press Execute."},
     ],
+    swagger_ui_parameters={
+        "tryItOutEnabled": True,          # the example boxes are editable straight away
+        "docExpansion": "list",           # show every group, keep each endpoint folded
+        "defaultModelsExpandDepth": -1,   # hide the technical Schemas section
+        "displayRequestDuration": True,   # show how long each call took
+    },
 )
 
 
@@ -162,7 +168,7 @@ class PredictResponse(BaseModel):
 
 
 # ------------------------------------------------------------------ general
-@app.get("/", tags=["General"], summary="Welcome")
+@app.get("/", tags=["General"], summary="Welcome", description="Says hello and lists where the documentation lives. Press Execute to see it.")
 def home() -> dict:
     return {
         "message": "Welcome to the Student Performance Analysis API",
@@ -173,19 +179,24 @@ def home() -> dict:
     }
 
 
-@app.get("/health", tags=["General"], summary="Health check")
+@app.get("/health", tags=["General"], summary="Health check", description="Confirms the API is running and shows how many student records it loaded.")
 def health() -> dict:
     return {"status": "ok", "records": int(len(STUDENTS)), "model_trained_on": MODEL["training_rows"]}
 
 
 # ------------------------------------------------------------------ dataset (GET)
-@app.get("/students", tags=["Dataset"], summary="List students with optional filters")
+@app.get(
+    "/students",
+    tags=["Dataset"],
+    summary="List students",
+    description="Shows students from the dataset, 10 at a time. Every box is optional: leave them empty to see the first 10, or fill some in to filter. Example: course = Statistics and min_marks = 70.",
+)
 def list_students(
-    course: Optional[str] = Query(None, description="Exact course name, e.g. Statistics"),
-    min_marks: Optional[float] = Query(None, ge=0, le=100, description="Keep students with final marks >= this"),
-    max_marks: Optional[float] = Query(None, ge=0, le=100, description="Keep students with final marks <= this"),
-    limit: int = Query(10, ge=1, le=200),
-    offset: int = Query(0, ge=0),
+    course: Optional[str] = Query(None, description="Only this course. Choose Data Science, Statistics or Computer Science", examples=["Statistics"]),
+    min_marks: Optional[float] = Query(None, ge=0, le=100, description="Lowest final marks to include (0 to 100)", examples=[70]),
+    max_marks: Optional[float] = Query(None, ge=0, le=100, description="Highest final marks to include (0 to 100)", examples=[95]),
+    limit: int = Query(10, ge=1, le=200, description="How many students to show (1 to 200)"),
+    offset: int = Query(0, ge=0, description="How many students to skip, for the next page"),
 ) -> dict:
     if min_marks is not None and max_marks is not None and min_marks > max_marks:
         raise HTTPException(status_code=400, detail="min_marks cannot be greater than max_marks")
@@ -203,8 +214,13 @@ def list_students(
     return {"total_matches": int(len(df)), "returned": int(len(page)), "students": [clean_record(r) for _, r in page.iterrows()]}
 
 
-@app.get("/students/{student_id}", tags=["Dataset"], summary="Get one student")
-def get_student(student_id: str) -> dict:
+@app.get(
+    "/students/{student_id}",
+    tags=["Dataset"],
+    summary="Get one student",
+    description="Looks up a single student by ID (S001 to S120) and adds their letter grade. Try S001, or S999 to see the not found error.",
+)
+def get_student(student_id: str = PathParam(..., description="Student ID, like S001", examples=["S001"])) -> dict:
     match = STUDENTS[STUDENTS["student_id"].str.upper() == student_id.upper()]
     if match.empty:
         raise HTTPException(status_code=404, detail=f"Student '{student_id}' not found")
@@ -213,10 +229,15 @@ def get_student(student_id: str) -> dict:
     return record
 
 
-@app.get("/stats", tags=["Dataset"], summary="Descriptive statistics")
+@app.get(
+    "/stats",
+    tags=["Dataset"],
+    summary="Averages and spread",
+    description="Count, mean, median, standard deviation, minimum and maximum. Leave both boxes empty for every column, or choose one column and/or one course.",
+)
 def stats(
-    column: Optional[str] = Query(None, description="One numeric column; leave empty for all"),
-    course: Optional[str] = Query(None, description="Restrict to one course"),
+    column: Optional[str] = Query(None, description="One of: study_hours_per_week, attendance_percent, previous_score, final_marks", examples=["final_marks"]),
+    course: Optional[str] = Query(None, description="Only this course, e.g. Statistics"),
 ) -> dict:
     df = STUDENTS
     if course:
@@ -242,7 +263,7 @@ def stats(
     return {"rows_used": int(len(df)), "statistics": out}
 
 
-@app.get("/quality", tags=["Dataset"], summary="Missing values and outliers in the dataset")
+@app.get("/quality", tags=["Dataset"], summary="Data quality check", description="Counts missing values and finds unusually high or low values (outliers) in each column. Press Execute, nothing to fill in.")
 def data_quality() -> dict:
     missing = {c: int(STUDENTS[c].isna().sum()) for c in NUMERIC_COLUMNS}
     outliers = {}
@@ -258,7 +279,7 @@ def data_quality() -> dict:
     }
 
 
-@app.get("/correlations", tags=["Dataset"], summary="Correlation of each feature with final marks")
+@app.get("/correlations", tags=["Dataset"], summary="What affects final marks?", description="Shows how strongly each column moves together with final marks. Closer to 1 means a stronger link. Strongest first.")
 def correlations() -> dict:
     corr = STUDENTS[NUMERIC_COLUMNS].corr()["final_marks"].drop("final_marks")
     ranked = corr.abs().sort_values(ascending=False).index
@@ -266,7 +287,7 @@ def correlations() -> dict:
 
 
 # ------------------------------------------------------------ custom actions (POST)
-@app.post("/analyze/marks", response_model=MarksAnalysis, tags=["Custom actions"], summary="Analyse a list of marks")
+@app.post("/analyze/marks", response_model=MarksAnalysis, tags=["Custom actions"], summary="Analyse a list of marks", description="Type any list of marks (0 to 100) and get the average, pass rate, grade counts and a one line summary. Change the numbers in the box and press Execute.")
 def analyze_marks(req: MarksRequest) -> MarksAnalysis:
     s = pd.Series(req.marks, dtype=float)
     grades = s.map(grade_for).value_counts().reindex(["A+", "A", "B", "C", "D", "F"], fill_value=0)
@@ -292,7 +313,7 @@ def analyze_marks(req: MarksRequest) -> MarksAnalysis:
     )
 
 
-@app.post("/detect/outliers", tags=["Custom actions"], summary="Detect outliers in your own numbers")
+@app.post("/detect/outliers", tags=["Custom actions"], summary="Find unusual numbers", description="Type a list of numbers (at least 4) and it points out any that do not fit the rest. In the example, 140 stands out from numbers around 55 to 60. Choose method iqr or zscore.")
 def detect_outliers(req: OutlierRequest) -> dict:
     s = pd.Series(req.values, dtype=float)
     if req.method == "iqr":
@@ -316,7 +337,7 @@ def detect_outliers(req: OutlierRequest) -> dict:
     }
 
 
-@app.post("/predict", response_model=PredictResponse, tags=["Custom actions"], summary="Predict final marks")
+@app.post("/predict", response_model=PredictResponse, tags=["Custom actions"], summary="Predict a final mark", description="Give a student's weekly study hours, attendance and earlier score, and get an estimated final mark and grade. Change the numbers and press Execute.")
 def predict(req: PredictRequest) -> PredictResponse:
     x = np.array([req.study_hours_per_week, req.attendance_percent, req.previous_score])
     coefs = np.array([MODEL["coefficients"][f] for f in FEATURES])
@@ -330,7 +351,7 @@ def predict(req: PredictRequest) -> PredictResponse:
     )
 
 
-@app.get("/model", tags=["Dataset"], summary="Details of the prediction model")
+@app.get("/model", tags=["Dataset"], summary="How the prediction works", description="Shows the numbers behind /predict and how accurate the model is (R squared closer to 1 is better).")
 def model_info() -> dict:
     return {
         "type": "ordinary least squares linear regression",
