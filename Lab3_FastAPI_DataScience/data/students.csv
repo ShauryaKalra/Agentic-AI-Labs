@@ -1,0 +1,121 @@
+student_id,name,course,study_hours_per_week,attendance_percent,previous_score,final_marks
+S001,Student 1,Computer Science,15.5,67.7,52.7,59.8
+S002,Student 2,Statistics,8.8,82.2,63.7,65.1
+S003,Student 3,Computer Science,17.8,82.6,40.4,65.8
+S004,Student 4,Computer Science,18.7,96.3,44.5,61.6
+S005,Student 5,Statistics,4.2,90.0,94.8,74.3
+S006,Student 6,Computer Science,7.5,84.3,47.0,62.4
+S007,Student 7,Data Science,14.6,97.6,49.6,62.1
+S008,Student 8,Computer Science,12.4,,90.7,70.3
+S009,Student 9,Computer Science,13.9,72.3,100.0,82.6
+S010,Student 10,Statistics,9.7,68.9,48.6,58.0
+S011,Student 11,Computer Science,18.4,75.3,59.8,68.4
+S012,Student 12,Statistics,17.9,63.5,69.8,76.0
+S013,Student 13,Data Science,14.3,87.6,89.2,85.2
+S014,Student 14,Computer Science,19.6,77.3,51.2,70.2
+S015,Student 15,Data Science,16.3,62.4,61.6,66.8
+S016,Student 16,Data Science,9.7,67.8,,77.5
+S017,Student 17,Statistics,15.8,83.8,71.1,72.1
+S018,Student 18,Computer Science,9.2,90.1,59.7,53.7
+S019,Student 19,Statistics,18.4,100.0,63.1,84.0
+S020,Student 20,Statistics,13.8,100.0,45.8,61.7
+S021,Student 21,Data Science,13.1,85.0,61.7,67.3
+S022,Student 22,Data Science,10.6,68.1,61.3,66.7
+S023,Student 23,Data Science,29.9,54.4,68.3,60.4
+S024,Student 24,Data Science,13.2,83.2,57.2,58.2
+S025,Student 25,Computer Science,11.9,70.2,71.6,58.5
+S026,Student 26,Computer Science,12.2,75.0,79.2,67.4
+S027,Student 27,Computer Science,16.7,72.7,67.2,71.6
+S028,Student 28,Data Science,15.8,78.3,69.9,73.9
+S029,Student 29,Data Science,16.1,92.8,65.7,74.6
+S030,Student 30,Data Science,16.2,81.9,65.0,63.2
+S031,Student 31,Statistics,24.7,78.1,54.9,60.9
+S032,Student 32,Statistics,12.0,67.6,69.4,65.2
+S033,Student 33,Statistics,11.4,59.9,63.6,57.5
+S034,Student 34,Data Science,9.9,,94.3,78.2
+S035,Student 35,Computer Science,17.1,79.4,87.0,83.9
+S036,Student 36,Data Science,19.6,100.0,70.4,81.0
+S037,Student 37,Data Science,13.4,81.6,54.3,66.7
+S038,Student 38,Computer Science,9.8,91.8,49.4,61.1
+S039,Student 39,Computer Science,9.9,74.0,81.7,72.8
+S040,Student 40,Data Science,17.3,65.8,68.7,65.4
+S041,Student 41,Statistics,17.7,68.4,71.7,70.4
+S042,Student 42,Computer Science,16.7,71.3,40.6,58.1
+S043,Student 43,Computer Science,10.7,100.0,78.0,79.8
+S044,Student 44,Computer Science,15.2,70.1,71.4,67.4
+S045,Student 45,Statistics,14.6,90.1,49.5,66.5
+S046,Student 46,Statistics,15.1,69.2,58.4,12.0
+S047,Student 47,Computer Science,18.4,91.2,68.7,75.7
+S048,Student 48,Data Science,15.1,84.6,65.7,74.5
+S049,Student 49,Data Science,17.4,78.1,60.9,58.6
+S050,Student 50,Statistics,14.3,79.5,63.6,60.9
+S051,Student 51,Computer Science,15.4,72.1,61.5,58.1
+S052,Student 52,Data Science,17.2,85.4,67.1,61.4
+S053,Student 53,Statistics,6.7,74.5,85.6,65.8
+S054,Student 54,Statistics,12.4,65.3,29.1,50.3
+S055,Student 55,Statistics,11.6,64.7,61.7,59.0
+S056,Student 56,Computer Science,10.8,82.1,67.5,67.6
+S057,Student 57,Data Science,12.6,98.9,69.1,78.6
+S058,Student 58,Computer Science,21.5,81.9,59.8,79.4
+S059,Student 59,Statistics,9.7,78.6,40.4,52.2
+S060,Student 60,Computer Science,18.8,83.4,69.6,81.9
+S061,Student 61,Statistics,5.6,95.7,,75.6
+S062,Student 62,Data Science,12.3,82.6,43.5,53.1
+S063,Student 63,Computer Science,14.8,75.1,77.1,69.8
+S064,Student 64,Computer Science,16.9,93.3,60.4,64.3
+S065,Student 65,Data Science,17.6,85.1,64.1,67.5
+S066,Student 66,Computer Science,18.0,98.4,50.3,67.6
+S067,Student 67,Computer Science,12.3,82.2,60.3,68.8
+S068,Student 68,Statistics,11.7,65.3,83.2,78.9
+S069,Student 69,Computer Science,18.3,63.6,73.2,64.4
+S070,Student 70,Statistics,13.0,99.8,89.3,84.8
+S071,Student 71,Statistics,7.6,100.0,81.5,69.3
+S072,Student 72,Data Science,8.3,,71.1,67.3
+S073,Student 73,Computer Science,9.4,75.4,89.4,72.9
+S074,Student 74,Data Science,16.5,97.5,71.1,68.1
+S075,Student 75,Computer Science,14.7,66.7,76.6,75.0
+S076,Student 76,Statistics,17.5,69.3,60.8,63.4
+S077,Student 77,Statistics,11.9,87.7,65.9,65.6
+S078,Student 78,Data Science,14.8,75.3,55.2,57.6
+S079,Student 79,Computer Science,17.1,79.9,78.9,73.6
+S080,Student 80,Data Science,12.5,78.0,48.5,60.7
+S081,Student 81,Statistics,16.3,84.1,76.0,74.9
+S082,Student 82,Computer Science,10.7,96.9,62.3,69.5
+S083,Student 83,Computer Science,12.2,81.1,81.4,75.7
+S084,Student 84,Computer Science,12.1,87.7,75.5,79.4
+S085,Student 85,Computer Science,8.0,55.4,90.5,66.1
+S086,Student 86,Statistics,16.4,79.4,75.2,67.1
+S087,Student 87,Data Science,11.7,69.9,43.0,58.7
+S088,Student 88,Computer Science,14.1,65.4,64.1,62.2
+S089,Student 89,Computer Science,16.4,69.5,48.6,99.0
+S090,Student 90,Computer Science,16.2,76.0,57.7,67.5
+S091,Student 91,Statistics,17.3,91.0,86.2,82.5
+S092,Student 92,Data Science,13.5,64.1,73.9,69.2
+S093,Student 93,Statistics,11.9,80.4,55.2,71.4
+S094,Student 94,Statistics,13.6,74.2,50.8,70.0
+S095,Student 95,Computer Science,5.6,76.1,65.5,59.9
+S096,Student 96,Statistics,6.8,92.0,48.0,57.5
+S097,Student 97,Data Science,7.4,86.5,55.6,64.7
+S098,Student 98,Data Science,9.0,96.0,69.4,65.1
+S099,Student 99,Computer Science,16.0,,81.2,78.1
+S100,Student 100,Computer Science,9.5,71.6,73.5,65.4
+S101,Student 101,Data Science,12.1,77.3,32.9,52.6
+S102,Student 102,Statistics,20.5,82.9,69.3,72.2
+S103,Student 103,Statistics,12.2,82.1,66.0,59.3
+S104,Student 104,Statistics,17.7,67.0,70.8,60.2
+S105,Student 105,Computer Science,9.3,81.1,87.6,68.5
+S106,Student 106,Data Science,13.0,82.7,36.1,52.3
+S107,Student 107,Data Science,9.2,100.0,56.7,63.3
+S108,Student 108,Data Science,12.3,100.0,73.3,84.7
+S109,Student 109,Data Science,18.2,69.8,42.9,64.7
+S110,Student 110,Computer Science,5.4,76.6,85.7,63.8
+S111,Student 111,Computer Science,16.2,62.4,70.2,69.5
+S112,Student 112,Data Science,15.2,72.9,76.9,70.5
+S113,Student 113,Statistics,11.0,83.8,57.0,61.1
+S114,Student 114,Data Science,6.8,94.5,76.4,71.1
+S115,Student 115,Data Science,14.4,71.3,80.0,75.9
+S116,Student 116,Data Science,11.4,72.2,68.3,63.3
+S117,Student 117,Data Science,15.2,54.2,68.3,69.3
+S118,Student 118,Statistics,14.1,78.0,68.8,63.4
+S119,Student 119,Computer Science,22.0,67.3,52.9,66.5
+S120,Student 120,Statistics,12.8,73.6,62.9,77.2
