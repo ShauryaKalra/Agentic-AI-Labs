@@ -158,10 +158,16 @@ The flagged run shows why outliers matter: the 4 extreme orders alone are worth 
 - Global rules can quietly damage real data (the 23 versus 4 outliers example). Checking the result against what I expected caught it.
 
 ## Screenshots
-Add your own screenshots to `screenshots/` after running the demo, then fill in:
+These images were produced by running `python main.py` and `python -m pytest -q` and rendering their real output text as images, so they are not captures of a terminal window. The same text is in `outputs/console_output.txt`.
 
-| What | File |
-|---|---|
-| `python main.py` section 3, the full chain | `screenshots/full_chain.png` `[[FILL IN]]` |
-| Section 6, error handling | `screenshots/error_handling.png` `[[FILL IN]]` |
-| `pytest -q` passing | `screenshots/pytest.png` `[[FILL IN]]` |
+**Section 3: the full six step chain** (`screenshots/full_chain.png`)
+
+![full chain](screenshots/full_chain.png)
+
+**Section 6: error handling** (`screenshots/error_handling.png`)
+
+![error handling](screenshots/error_handling.png)
+
+**`pytest -q`: 30 passed** (`screenshots/pytest.png`)
+
+![pytest](screenshots/pytest.png)

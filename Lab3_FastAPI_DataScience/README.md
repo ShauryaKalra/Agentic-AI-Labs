@@ -118,14 +118,23 @@ These were produced by running the server and calling it with `curl`.
 - JSON cannot represent `NaN`, so missing values have to be converted to `null` before returning them.
 
 ## Screenshots
-Add your own screenshots of Swagger UI to `screenshots/` after running the server, then fill in:
+Captured from the running API with a headless Chrome browser driving Swagger UI at `/docs`. The 200 and 422 responses are real responses from the server.
 
-| What | File |
-|---|---|
-| Swagger UI overview at `/docs` | `screenshots/docs_overview.png` `[[FILL IN]]` |
-| `POST /analyze/marks` executed | `screenshots/analyze_marks.png` `[[FILL IN]]` |
-| `POST /predict` executed | `screenshots/predict.png` `[[FILL IN]]` |
-| A 422 validation error | `screenshots/validation_error.png` `[[FILL IN]]` |
+**Swagger UI overview** (`screenshots/docs_overview.png`)
+
+![Swagger UI overview](screenshots/docs_overview.png)
+
+**`POST /analyze/marks` executed, 200 OK** (`screenshots/analyze_marks.png`)
+
+![analyze marks](screenshots/analyze_marks.png)
+
+**`POST /predict` executed** (`screenshots/predict.png`)
+
+![predict](screenshots/predict.png)
+
+**A 422 validation error for marks `[50, 120]`** (`screenshots/validation_error.png`)
+
+![validation error](screenshots/validation_error.png)
 
 ## Repository files
 | File | What it holds |

@@ -4,41 +4,41 @@
   "function": "load_data",
   "ok": true,
   "error": "",
-  "seconds": 0.0014332080027088523
+  "seconds": 0.0008999170022434555
  },
  {
   "plugin": "DataPrep",
   "function": "validate_data",
   "ok": true,
   "error": "",
-  "seconds": 0.0017422500022803433
+  "seconds": 0.0010388750015408732
  },
  {
   "plugin": "DataPrep",
   "function": "clean_data",
   "ok": true,
   "error": "",
-  "seconds": 0.0040945830041891895
+  "seconds": 0.002427457999147009
  },
  {
   "plugin": "Analysis",
   "function": "calculate_revenue",
   "ok": true,
   "error": "",
-  "seconds": 0.001817500000470318
+  "seconds": 0.0012895830004708841
  },
  {
   "plugin": "Analysis",
   "function": "detect_outliers",
   "ok": true,
   "error": "",
-  "seconds": 0.005256875003396999
+  "seconds": 0.003656666995084379
  },
  {
   "plugin": "Report",
   "function": "generate_summary",
   "ok": true,
   "error": "",
-  "seconds": 0.0018413750003674068
+  "seconds": 0.0013661659977515228
  }
 ]
