@@ -1,0 +1,26 @@
+SALES REPORT
+========================================
+Source file      : tiny_sales.csv
+Orders analysed  : 6
+Total revenue    : 159,500.00
+Average order    : 26,583.33
+Median order     : 23,000.00
+
+Revenue by region:
+  South         79,000.00  (50%)
+  North         66,000.00  (41%)
+  East          10,000.00  (6%)
+  West           4,500.00  (3%)
+
+Top products:
+  Phone             66,000.00
+  Laptop            55,000.00
+  Monitor           24,000.00
+
+Best month       : 2024-03 (159,500.00)
+Weakest month    : 2024-03 (159,500.00)
+
+Processing log:
+  - Loaded 6 rows from tiny_sales.csv
+  - Cleaning (median): 6 rows -> 6 rows. 
+  - Calculated revenue for 6 rows, total 159,500.00

@@ -1,0 +1,44 @@
+[
+ {
+  "plugin": "DataPrep",
+  "function": "load_data",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0014332080027088523
+ },
+ {
+  "plugin": "DataPrep",
+  "function": "validate_data",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0017422500022803433
+ },
+ {
+  "plugin": "DataPrep",
+  "function": "clean_data",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0040945830041891895
+ },
+ {
+  "plugin": "Analysis",
+  "function": "calculate_revenue",
+  "ok": true,
+  "error": "",
+  "seconds": 0.001817500000470318
+ },
+ {
+  "plugin": "Analysis",
+  "function": "detect_outliers",
+  "ok": true,
+  "error": "",
+  "seconds": 0.005256875003396999
+ },
+ {
+  "plugin": "Report",
+  "function": "generate_summary",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0018413750003674068
+ }
+]

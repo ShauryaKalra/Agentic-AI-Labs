@@ -1,0 +1,69 @@
+{
+ "records": [
+  {
+   "order_id": "T001",
+   "date": "2024-03-01",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 2,
+   "unit_price": 22000
+  },
+  {
+   "order_id": "T002",
+   "date": "2024-03-02",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 1,
+   "unit_price": 55000
+  },
+  {
+   "order_id": "T003",
+   "date": "2024-03-03",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 4,
+   "unit_price": 2500
+  },
+  {
+   "order_id": "T004",
+   "date": "2024-03-04",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 3,
+   "unit_price": 1500
+  },
+  {
+   "order_id": "T005",
+   "date": "2024-03-05",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 1,
+   "unit_price": 22000
+  },
+  {
+   "order_id": "T006",
+   "date": "2024-03-06",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 2,
+   "unit_price": 12000
+  }
+ ],
+ "meta": {
+  "source": "tiny_sales.csv",
+  "rows_loaded": 6,
+  "cleaning": {
+   "exact_duplicates_removed": 0,
+   "repeated_order_ids_removed": 0,
+   "invalid_dates_removed": 0,
+   "non_positive_rows_removed": 0,
+   "quantity_filled": 0,
+   "price_filled": 0
+  },
+  "rows_after_cleaning": 6
+ },
+ "notes": [
+  "Loaded 6 rows from tiny_sales.csv",
+  "Cleaning (median): 6 rows -> 6 rows. "
+ ]
+}

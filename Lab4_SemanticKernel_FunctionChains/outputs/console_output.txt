@@ -1,0 +1,106 @@
+
+======================================================================
+1. Registered plugins and functions
+======================================================================
+  DataPrep.clean_data         Remove duplicates, fix text, drop bad dates and impossible values, and fill missing numbers.
+  DataPrep.load_data          Load a sales CSV file and return it as a data packet.
+  DataPrep.validate_data      Check required columns and count data quality problems without changing the data.
+  Analysis.calculate_revenue  Add a revenue column (quantity times unit_price) to every row.
+  Analysis.detect_outliers    Find unusually large or small order revenue within each product using the IQR rule, then flag or remove them.
+  Report.generate_summary   Write a plain text sales report from a data packet that has revenue.
+  Report.revenue_by_group   Total revenue and order count per region, product or month.
+
+======================================================================
+2. Individual functions, run one at a time
+======================================================================
+  load_data      -> {"records": [{"order_id": "O0001", "date": "2024-03-27", "region": "West", "product": "Headphones", "quanti...
+  validate_data  -> {'rows': 307, 'duplicate_order_ids': 7, 'missing_quantity': 8, 'missing_unit_price': 6, 'non_positive_quantity': 5, 'non_positive_price': 0, 'invalid_dates': 3}
+  clean_data     -> {'exact_duplicates_removed': 7, 'repeated_order_ids_removed': 0, 'invalid_dates_removed': 3, 'non_positive_rows_removed': 5, 'quantity_filled': 8, 'price_filled': 6}
+  revenue_by_group(region, before outlier removal) -> [{"region": "East", "revenue": 32513846.86, "orders": 76}, {"region": "North", "revenue": 16219825.04, "orders": 63}, {"region": "West", "revenue": 6684011.68, "orders": 80}, {"region": "South", "revenue": 5497913.58, "orders": 73}]
+
+======================================================================
+3. Full function chain on data/sales.csv (6 steps, output of each feeds the next)
+======================================================================
+  step 1 [OK  ] DataPrep.load_data               1.4 ms
+          -> {"records": [{"order_id": "O0001", "date": "2024-03-27", "region": "West", "product": "Headphones", "quanti...
+  step 2 [OK  ] DataPrep.validate_data           1.7 ms
+          -> {"records": [{"order_id": "O0001", "date": "2024-03-27", "region": "West", "product": "Headphones", "quanti...
+  step 3 [OK  ] DataPrep.clean_data              4.1 ms
+          -> {"records": [{"order_id": "O0001", "date": "2024-03-27", "region": "West", "product": "Headphones", "quanti...
+  step 4 [OK  ] Analysis.calculate_revenue       1.8 ms
+          -> {"records": [{"order_id": "O0001", "date": "2024-03-27", "region": "West", "product": "Headphones", "quanti...
+  step 5 [OK  ] Analysis.detect_outliers         5.3 ms
+          -> {"records": [{"order_id": "O0001", "date": "2024-03-27", "region": "West", "product": "Headphones", "quanti...
+  step 6 [OK  ] Report.generate_summary          1.8 ms
+          -> SALES REPORT ======================================== Source file : sales.csv Orders analysed : 288 Total r...
+  chain finished in 16.2 ms
+
+SALES REPORT
+========================================
+Source file      : sales.csv
+Orders analysed  : 288
+Total revenue    : 20,397,334.16
+Average order    : 70,824.08
+Median order     : 34,843.36
+
+Revenue by region:
+  West       5,662,743.68  (28%)
+  South      5,497,913.58  (27%)
+  East       5,129,161.86  (25%)
+  North      4,107,515.04  (20%)
+
+Top products:
+  Laptop         8,569,298.55
+  Phone          6,094,363.92
+  Monitor        2,622,956.85
+
+Best month       : 2024-05 (4,119,591.39)
+Weakest month    : 2024-06 (2,256,568.82)
+
+Outliers removed: 4 order(s) worth 40,518,263.00 outside the normal range for their product.
+
+Processing log:
+  - Loaded 307 rows from sales.csv
+  - Validation found 29 problem cells across 307 rows: duplicate_order_ids=7, missing_quantity=8, missing_unit_price=6, non_positive_quantity=5, invalid_dates=3
+  - Cleaning (median): 307 rows -> 292 rows. exact_duplicates_removed=7, invalid_dates_removed=3, non_positive_rows_removed=5, quantity_filled=8, price_filled=6
+  - Calculated revenue for 292 rows, total 60,915,597.16
+  - Outliers (remove): 4 rows outside the per-product IQR fences (factor 1.5): ['O0023', 'O0112', 'O0206', 'O0282']
+
+======================================================================
+4. Same chain, different settings
+======================================================================
+  impute=drop                      -> Orders analysed  : 274 | Total revenue    : 19,124,363.25 | Outliers removed: 4 order(s) worth 40,518,263.00 outside the normal range for their product.
+  outliers flagged, not removed    -> Orders analysed  : 292 | Total revenue    : 60,915,597.16 | Outliers flagged: 4 order(s) worth 40,518,263.00 outside the normal range for their product.
+  strict outliers (factor 0.5)     -> Orders analysed  : 268 | Total revenue    : 18,066,940.02 | Outliers removed: 24 order(s) worth 42,848,657.14 outside the normal range for their product.
+
+======================================================================
+5. Different dataset: data/tiny_sales.csv with the shorter quick chain
+======================================================================
+  step 1 [OK  ] DataPrep.load_data               0.6 ms
+          -> {"records": [{"order_id": "T001", "date": "2024-03-01", "region": "North", "product": "Phone", "quantity": ...
+  step 2 [OK  ] DataPrep.clean_data              2.3 ms
+          -> {"records": [{"order_id": "T001", "date": "2024-03-01", "region": "North", "product": "Phone", "quantity": ...
+  step 3 [OK  ] Analysis.calculate_revenue       0.7 ms
+          -> {"records": [{"order_id": "T001", "date": "2024-03-01", "region": "North", "product": "Phone", "quantity": ...
+  step 4 [OK  ] Report.generate_summary          1.1 ms
+          -> SALES REPORT ======================================== Source file : tiny_sales.csv Orders analysed : 6 Tota...
+  chain finished in 4.8 ms
+
+======================================================================
+6. Bad inputs: the wrapper reports the failure instead of crashing
+======================================================================
+  file does not exist          ok=False failed_at=DataPrep.load_data           File not found: data/nope.csv
+  empty file                   ok=False failed_at=DataPrep.load_data           File is empty: empty.csv
+  missing a required column    ok=False failed_at=DataPrep.validate_data       Missing required columns: ['unit_price']
+  wrong file type              ok=False failed_at=DataPrep.load_data           Only .csv files are supported, got '.py'
+  bad impute option            ok=False failed_at=DataPrep.clean_data          impute must be 'median' or 'drop', got 'average'
+  bad outlier factor           ok=False failed_at=Analysis.detect_outliers     'factor' must be a number, got 'abc'
+  unknown plugin               ok=False Unknown plugin 'Nope'. Available: ['DataPrep', 'Analysis', 'Report']
+  garbage passed as data       ok=False Input is not valid JSON: Expecting value
+
+======================================================================
+7. Manual execution versus the automated chain
+======================================================================
+  manual (direct calls, no kernel) :    14.5 ms
+  chain through Semantic Kernel    :    14.9 ms
+  identical final report           : True

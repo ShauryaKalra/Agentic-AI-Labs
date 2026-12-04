@@ -1,0 +1,2467 @@
+{
+ "records": [
+  {
+   "order_id": "O0001",
+   "date": "2024-03-27",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2535.31
+  },
+  {
+   "order_id": "O0002",
+   "date": "2024-03-23",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 7.0,
+   "unit_price": 11621.33
+  },
+  {
+   "order_id": "O0003",
+   "date": "2024-04-18",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1538.92
+  },
+  {
+   "order_id": "O0004",
+   "date": "2024-04-29",
+   "region": "north ",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22566.92
+  },
+  {
+   "order_id": "O0005",
+   "date": "2024-02-13",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 22486.85
+  },
+  {
+   "order_id": "O0006",
+   "date": "2024-04-01",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": null,
+   "unit_price": 11933.76
+  },
+  {
+   "order_id": "O0007",
+   "date": "2024-03-29",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 54329.99
+  },
+  {
+   "order_id": "O0008",
+   "date": "2024-01-30",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1487.97
+  },
+  {
+   "order_id": "O0009",
+   "date": "2024-03-30",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1430.0
+  },
+  {
+   "order_id": "O0010",
+   "date": "2024-01-26",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2586.08
+  },
+  {
+   "order_id": "O0011",
+   "date": "2024-02-05",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 22093.21
+  },
+  {
+   "order_id": "O0012",
+   "date": "2024-02-21",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 2.0,
+   "unit_price": 21752.54
+  },
+  {
+   "order_id": "O0013",
+   "date": "2024-06-23",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 3.0,
+   "unit_price": null
+  },
+  {
+   "order_id": "O0014",
+   "date": "2024-01-10",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2555.41
+  },
+  {
+   "order_id": "O0015",
+   "date": "2024-06-03",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2470.37
+  },
+  {
+   "order_id": "O0016",
+   "date": "2024-02-08",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 4.0,
+   "unit_price": 2582.66
+  },
+  {
+   "order_id": "O0017",
+   "date": "2024-06-19",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 12503.36
+  },
+  {
+   "order_id": "O0018",
+   "date": "2024-01-24",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1483.11
+  },
+  {
+   "order_id": "O0019",
+   "date": "not a date",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2409.45
+  },
+  {
+   "order_id": "O0020",
+   "date": "2024-03-24",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 3.0,
+   "unit_price": 12312.45
+  },
+  {
+   "order_id": "O0021",
+   "date": "2024-02-10",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 23084.49
+  },
+  {
+   "order_id": "O0022",
+   "date": "2024-03-05",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 8.0,
+   "unit_price": 21225.57
+  },
+  {
+   "order_id": "O0023",
+   "date": "2024-03-14",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 400.0,
+   "unit_price": 2553.17
+  },
+  {
+   "order_id": "O0024",
+   "date": "2024-04-15",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 6.0,
+   "unit_price": 56789.28
+  },
+  {
+   "order_id": "O0025",
+   "date": "2024-05-12",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 4.0,
+   "unit_price": 57313.15
+  },
+  {
+   "order_id": "O0026",
+   "date": "2024-02-20",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2405.85
+  },
+  {
+   "order_id": "O0027",
+   "date": "2024-03-09",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2397.95
+  },
+  {
+   "order_id": "O0028",
+   "date": "2024-01-07",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 4.0,
+   "unit_price": 12585.45
+  },
+  {
+   "order_id": "O0029",
+   "date": "2024-02-16",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2404.19
+  },
+  {
+   "order_id": "O0030",
+   "date": "2024-02-29",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2419.2
+  },
+  {
+   "order_id": "O0031",
+   "date": "2024-05-25",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": -3.0,
+   "unit_price": 2518.74
+  },
+  {
+   "order_id": "O0032",
+   "date": "2024-05-15",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21881.8
+  },
+  {
+   "order_id": "O0033",
+   "date": "2024-05-19",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 8.0,
+   "unit_price": 56377.16
+  },
+  {
+   "order_id": "O0034",
+   "date": "2024-02-16",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 2.0,
+   "unit_price": 21319.23
+  },
+  {
+   "order_id": "O0035",
+   "date": "2024-02-08",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1562.16
+  },
+  {
+   "order_id": "O0036",
+   "date": "2024-03-13",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 2.0,
+   "unit_price": 21377.83
+  },
+  {
+   "order_id": "O0037",
+   "date": "2024-03-17",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 1.0,
+   "unit_price": 18484.4
+  },
+  {
+   "order_id": "O0038",
+   "date": "2024-05-15",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 7.0,
+   "unit_price": 52621.82
+  },
+  {
+   "order_id": "O0039",
+   "date": "2024-06-04",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1496.01
+  },
+  {
+   "order_id": "O0040",
+   "date": "2024-03-14",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 6.0,
+   "unit_price": 20971.63
+  },
+  {
+   "order_id": "O0041",
+   "date": "2024-02-08",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21590.38
+  },
+  {
+   "order_id": "O0042",
+   "date": "2024-06-08",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": null,
+   "unit_price": 11774.68
+  },
+  {
+   "order_id": "O0043",
+   "date": "2024-04-06",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2554.94
+  },
+  {
+   "order_id": "O0044",
+   "date": "2024-06-14",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1493.25
+  },
+  {
+   "order_id": "O0045",
+   "date": "2024-03-11",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2389.19
+  },
+  {
+   "order_id": "O0046",
+   "date": "2024-02-25",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1574.3
+  },
+  {
+   "order_id": "O0047",
+   "date": "2024-01-11",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 7.0,
+   "unit_price": 57137.85
+  },
+  {
+   "order_id": "O0048",
+   "date": "2024-05-12",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2604.08
+  },
+  {
+   "order_id": "O0049",
+   "date": "2024-03-30",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2436.64
+  },
+  {
+   "order_id": "O0050",
+   "date": "2024-02-15",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 6.0,
+   "unit_price": 11872.93
+  },
+  {
+   "order_id": "O0051",
+   "date": "2024-03-21",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 4.0,
+   "unit_price": 17508.92
+  },
+  {
+   "order_id": "O0052",
+   "date": "2024-01-26",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2406.23
+  },
+  {
+   "order_id": "O0053",
+   "date": "2024-06-23",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 3.0,
+   "unit_price": 52431.63
+  },
+  {
+   "order_id": "O0054",
+   "date": "2024-03-19",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 7.0,
+   "unit_price": 18006.01
+  },
+  {
+   "order_id": "O0055",
+   "date": "2024-02-24",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 5.0,
+   "unit_price": 17321.64
+  },
+  {
+   "order_id": "O0056",
+   "date": "2024-04-18",
+   "region": "SOUTH",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 21287.87
+  },
+  {
+   "order_id": "O0057",
+   "date": "2024-05-23",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1554.07
+  },
+  {
+   "order_id": "O0058",
+   "date": "2024-06-17",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 5.0,
+   "unit_price": 17971.64
+  },
+  {
+   "order_id": "O0059",
+   "date": "2024-05-02",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 3.0,
+   "unit_price": 11620.44
+  },
+  {
+   "order_id": "O0060",
+   "date": "2024-01-27",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2542.47
+  },
+  {
+   "order_id": "O0061",
+   "date": "2024-03-16",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2441.47
+  },
+  {
+   "order_id": "O0062",
+   "date": "2024-05-08",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2506.73
+  },
+  {
+   "order_id": "O0063",
+   "date": "2024-05-28",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 2.0,
+   "unit_price": 1467.44
+  },
+  {
+   "order_id": "O0064",
+   "date": "2024-03-26",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22035.55
+  },
+  {
+   "order_id": "O0065",
+   "date": "2024-06-02",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2532.13
+  },
+  {
+   "order_id": "O0066",
+   "date": "2024-01-24",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 22079.66
+  },
+  {
+   "order_id": "O0067",
+   "date": "2024-03-02",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": null
+  },
+  {
+   "order_id": "O0068",
+   "date": "2024-06-24",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 3.0,
+   "unit_price": 56599.48
+  },
+  {
+   "order_id": "O0069",
+   "date": "2024-02-05",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 6.0,
+   "unit_price": 12448.12
+  },
+  {
+   "order_id": "O0070",
+   "date": "2024-05-05",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21294.62
+  },
+  {
+   "order_id": "O0071",
+   "date": "2024-02-08",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 7.0,
+   "unit_price": 1445.45
+  },
+  {
+   "order_id": "O0072",
+   "date": "2024-01-24",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 21149.02
+  },
+  {
+   "order_id": "O0073",
+   "date": "2024-01-29",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 12575.52
+  },
+  {
+   "order_id": "O0074",
+   "date": "2024-06-12",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2610.4
+  },
+  {
+   "order_id": "O0075",
+   "date": "2024-06-25",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 21407.47
+  },
+  {
+   "order_id": "O0076",
+   "date": "2024-01-19",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 6.0,
+   "unit_price": 1570.49
+  },
+  {
+   "order_id": "O0077",
+   "date": "2024-05-07",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 3.0,
+   "unit_price": 11649.38
+  },
+  {
+   "order_id": "O0078",
+   "date": "2024-01-17",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": null,
+   "unit_price": 12007.77
+  },
+  {
+   "order_id": "O0079",
+   "date": "2024-05-27",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2499.35
+  },
+  {
+   "order_id": "O0080",
+   "date": "2024-02-29",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22912.9
+  },
+  {
+   "order_id": "O0081",
+   "date": "2024-01-09",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 8.0,
+   "unit_price": 20989.16
+  },
+  {
+   "order_id": "O0082",
+   "date": "2024-06-17",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 3.0,
+   "unit_price": 11778.42
+  },
+  {
+   "order_id": "O0083",
+   "date": "2024-06-14",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2524.99
+  },
+  {
+   "order_id": "O0084",
+   "date": "2024-01-06",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21046.08
+  },
+  {
+   "order_id": "O0085",
+   "date": "2024-03-11",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 11683.86
+  },
+  {
+   "order_id": "O0086",
+   "date": "2024-06-14",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2491.27
+  },
+  {
+   "order_id": "O0087",
+   "date": "2024-03-04",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2595.21
+  },
+  {
+   "order_id": "O0088",
+   "date": "2024-04-20",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 6.0,
+   "unit_price": 18469.73
+  },
+  {
+   "order_id": "O0089",
+   "date": "2024-06-05",
+   "region": "North",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": 18592.16
+  },
+  {
+   "order_id": "O0090",
+   "date": "2024-01-13",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 22574.35
+  },
+  {
+   "order_id": "O0091",
+   "date": "2024-03-29",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": -3.0,
+   "unit_price": 56142.46
+  },
+  {
+   "order_id": "O0092",
+   "date": "2024-04-12",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 6.0,
+   "unit_price": 12419.63
+  },
+  {
+   "order_id": "O0093",
+   "date": "2024-06-15",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2545.37
+  },
+  {
+   "order_id": "O0094",
+   "date": "2024-03-23",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2558.92
+  },
+  {
+   "order_id": "O0095",
+   "date": "2024-05-30",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": 17642.96
+  },
+  {
+   "order_id": "O0096",
+   "date": "2024-04-11",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1450.15
+  },
+  {
+   "order_id": "O0097",
+   "date": "2024-03-18",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 1.0,
+   "unit_price": 56410.89
+  },
+  {
+   "order_id": "O0098",
+   "date": "2024-05-12",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 1.0,
+   "unit_price": 17398.51
+  },
+  {
+   "order_id": "O0099",
+   "date": "2024-06-01",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 3.0,
+   "unit_price": 57307.01
+  },
+  {
+   "order_id": "O0100",
+   "date": "2024-13-45",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 8.0,
+   "unit_price": 22212.61
+  },
+  {
+   "order_id": "O0101",
+   "date": "2024-04-21",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 11795.32
+  },
+  {
+   "order_id": "O0102",
+   "date": "2024-06-28",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2609.16
+  },
+  {
+   "order_id": "O0103",
+   "date": "2024-04-18",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2413.78
+  },
+  {
+   "order_id": "O0104",
+   "date": "2024-01-29",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2503.62
+  },
+  {
+   "order_id": "O0105",
+   "date": "2024-06-14",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 11509.86
+  },
+  {
+   "order_id": "O0106",
+   "date": "2024-05-26",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 6.0,
+   "unit_price": 18837.77
+  },
+  {
+   "order_id": "O0107",
+   "date": "2024-03-07",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 4.0,
+   "unit_price": 2518.84
+  },
+  {
+   "order_id": "O0108",
+   "date": "2024-03-14",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1545.55
+  },
+  {
+   "order_id": "O0109",
+   "date": "2024-04-29",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 7.0,
+   "unit_price": 17607.46
+  },
+  {
+   "order_id": "O0110",
+   "date": "2024-05-20",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 4.0,
+   "unit_price": 2575.45
+  },
+  {
+   "order_id": "O0111",
+   "date": "2024-05-06",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1530.43
+  },
+  {
+   "order_id": "O0112",
+   "date": "2024-06-09",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 350.0,
+   "unit_price": 12172.42
+  },
+  {
+   "order_id": "O0113",
+   "date": "2024-01-13",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 22991.24
+  },
+  {
+   "order_id": "O0114",
+   "date": "2024-06-27",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 4.0,
+   "unit_price": 11920.19
+  },
+  {
+   "order_id": "O0115",
+   "date": "2024-03-28",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 4.0,
+   "unit_price": 54532.99
+  },
+  {
+   "order_id": "O0116",
+   "date": "2024-02-17",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1528.82
+  },
+  {
+   "order_id": "O0117",
+   "date": "2024-02-08",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": 1550.26
+  },
+  {
+   "order_id": "O0118",
+   "date": "2024-03-22",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 3.0,
+   "unit_price": 21637.17
+  },
+  {
+   "order_id": "O0119",
+   "date": "2024-02-24",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 5.0,
+   "unit_price": 18305.38
+  },
+  {
+   "order_id": "O0120",
+   "date": "2024-06-18",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1456.36
+  },
+  {
+   "order_id": "O0121",
+   "date": "2024-03-30",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": null,
+   "unit_price": 55284.35
+  },
+  {
+   "order_id": "O0122",
+   "date": "2024-06-19",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2567.29
+  },
+  {
+   "order_id": "O0123",
+   "date": "2024-05-01",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": 1434.8
+  },
+  {
+   "order_id": "O0124",
+   "date": "2024-03-08",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2556.96
+  },
+  {
+   "order_id": "O0125",
+   "date": "2024-03-13",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 2.0,
+   "unit_price": 1427.31
+  },
+  {
+   "order_id": "O0126",
+   "date": "2024-06-18",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 2.0,
+   "unit_price": 23008.37
+  },
+  {
+   "order_id": "O0127",
+   "date": "2024-04-28",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 6.0,
+   "unit_price": 21931.07
+  },
+  {
+   "order_id": "O0128",
+   "date": "2024-03-14",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 1.0,
+   "unit_price": 17836.33
+  },
+  {
+   "order_id": "O0129",
+   "date": "2024-05-14",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22484.98
+  },
+  {
+   "order_id": "O0130",
+   "date": "2024-03-08",
+   "region": "North",
+   "product": "Tablet",
+   "quantity": 4.0,
+   "unit_price": 18041.94
+  },
+  {
+   "order_id": "O0131",
+   "date": "2024-02-09",
+   "region": " East",
+   "product": "Monitor",
+   "quantity": 4.0,
+   "unit_price": 12277.02
+  },
+  {
+   "order_id": "O0132",
+   "date": "2024-05-16",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2396.19
+  },
+  {
+   "order_id": "O0133",
+   "date": "2024-01-16",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 3.0,
+   "unit_price": 18113.03
+  },
+  {
+   "order_id": "O0134",
+   "date": "2024-03-25",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 6.0,
+   "unit_price": 22127.84
+  },
+  {
+   "order_id": "O0135",
+   "date": "2024-03-15",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 12518.54
+  },
+  {
+   "order_id": "O0136",
+   "date": "2024-03-21",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2384.9
+  },
+  {
+   "order_id": "O0137",
+   "date": "2024-02-08",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 11943.38
+  },
+  {
+   "order_id": "O0138",
+   "date": "2024-03-10",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2532.77
+  },
+  {
+   "order_id": "O0139",
+   "date": "2024-01-23",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2512.69
+  },
+  {
+   "order_id": "O0140",
+   "date": "2024-03-18",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 11488.99
+  },
+  {
+   "order_id": "O0141",
+   "date": "2024-05-12",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": null
+  },
+  {
+   "order_id": "O0142",
+   "date": "2024-01-26",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2430.55
+  },
+  {
+   "order_id": "O0143",
+   "date": "2024-01-28",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2423.89
+  },
+  {
+   "order_id": "O0144",
+   "date": "2024-01-11",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 1.0,
+   "unit_price": 12454.43
+  },
+  {
+   "order_id": "O0145",
+   "date": "2024-05-29",
+   "region": "North",
+   "product": "Tablet",
+   "quantity": 4.0,
+   "unit_price": 17456.12
+  },
+  {
+   "order_id": "O0146",
+   "date": "2024-05-15",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 1.0,
+   "unit_price": 11945.15
+  },
+  {
+   "order_id": "O0147",
+   "date": "2024-01-08",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 7.0,
+   "unit_price": 56376.58
+  },
+  {
+   "order_id": "O0148",
+   "date": "2024-04-11",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2551.83
+  },
+  {
+   "order_id": "O0149",
+   "date": "2024-03-25",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2513.36
+  },
+  {
+   "order_id": "O0150",
+   "date": "2024-04-30",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 4.0,
+   "unit_price": 12368.45
+  },
+  {
+   "order_id": "O0151",
+   "date": "2024-03-08",
+   "region": "East",
+   "product": "Phone",
+   "quantity": -3.0,
+   "unit_price": 21924.8
+  },
+  {
+   "order_id": "O0152",
+   "date": "2024-05-24",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 7.0,
+   "unit_price": 1518.06
+  },
+  {
+   "order_id": "O0153",
+   "date": "2024-04-01",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1547.84
+  },
+  {
+   "order_id": "O0154",
+   "date": "2024-02-11",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1526.71
+  },
+  {
+   "order_id": "O0155",
+   "date": "2024-03-31",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2535.46
+  },
+  {
+   "order_id": "O0156",
+   "date": "2024-02-12",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 11887.35
+  },
+  {
+   "order_id": "O0157",
+   "date": "2024-03-31",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 4.0,
+   "unit_price": 18104.98
+  },
+  {
+   "order_id": "O0158",
+   "date": "2024-02-20",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 7.0,
+   "unit_price": 17812.95
+  },
+  {
+   "order_id": "O0159",
+   "date": "2024-03-18",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 8.0,
+   "unit_price": 22537.44
+  },
+  {
+   "order_id": "O0160",
+   "date": "2024-02-24",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 7.0,
+   "unit_price": 54342.37
+  },
+  {
+   "order_id": "O0161",
+   "date": "2024-04-04",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 21926.57
+  },
+  {
+   "order_id": "O0162",
+   "date": "2024-05-16",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 1.0,
+   "unit_price": 12306.55
+  },
+  {
+   "order_id": "O0163",
+   "date": "2024-05-03",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1500.55
+  },
+  {
+   "order_id": "O0164",
+   "date": "2024-03-08",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 54109.18
+  },
+  {
+   "order_id": "O0165",
+   "date": "2024-03-30",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2581.7
+  },
+  {
+   "order_id": "O0166",
+   "date": "2024-02-28",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2470.24
+  },
+  {
+   "order_id": "O0167",
+   "date": "2024-02-26",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2586.18
+  },
+  {
+   "order_id": "O0168",
+   "date": "2024-04-24",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2571.31
+  },
+  {
+   "order_id": "O0169",
+   "date": "2024-05-20",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21884.04
+  },
+  {
+   "order_id": "O0170",
+   "date": "2024-02-03",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 1.0,
+   "unit_price": 12255.47
+  },
+  {
+   "order_id": "O0171",
+   "date": "2024-02-15",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 4.0,
+   "unit_price": 2383.6
+  },
+  {
+   "order_id": "O0172",
+   "date": "2024-01-20",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2472.45
+  },
+  {
+   "order_id": "O0173",
+   "date": "2024-06-27",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": 2590.08
+  },
+  {
+   "order_id": "O0174",
+   "date": "2024-05-05",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22174.99
+  },
+  {
+   "order_id": "O0175",
+   "date": "2024-01-29",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 4.0,
+   "unit_price": 55318.04
+  },
+  {
+   "order_id": "O0176",
+   "date": "2024-05-16",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 4.0,
+   "unit_price": 18296.53
+  },
+  {
+   "order_id": "O0177",
+   "date": "2024-02-25",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1526.65
+  },
+  {
+   "order_id": "O0178",
+   "date": null,
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1512.54
+  },
+  {
+   "order_id": "O0179",
+   "date": "2024-03-28",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 7.0,
+   "unit_price": 1488.09
+  },
+  {
+   "order_id": "O0180",
+   "date": "2024-04-24",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 8.0,
+   "unit_price": 53259.16
+  },
+  {
+   "order_id": "O0181",
+   "date": "2024-04-28",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 11751.17
+  },
+  {
+   "order_id": "O0182",
+   "date": "2024-01-07",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1468.94
+  },
+  {
+   "order_id": "O0183",
+   "date": "2024-05-13",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 4.0,
+   "unit_price": 11916.89
+  },
+  {
+   "order_id": "O0184",
+   "date": "2024-03-13",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2624.76
+  },
+  {
+   "order_id": "O0185",
+   "date": "2024-06-13",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 6.0,
+   "unit_price": 11823.06
+  },
+  {
+   "order_id": "O0186",
+   "date": "2024-04-14",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 4.0,
+   "unit_price": 54710.59
+  },
+  {
+   "order_id": "O0187",
+   "date": "2024-06-17",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 1.0,
+   "unit_price": 54293.95
+  },
+  {
+   "order_id": "O0188",
+   "date": "2024-02-15",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 2.0,
+   "unit_price": 55447.85
+  },
+  {
+   "order_id": "O0189",
+   "date": "2024-04-29",
+   "region": "South",
+   "product": "Phone",
+   "quantity": null,
+   "unit_price": 22985.38
+  },
+  {
+   "order_id": "O0190",
+   "date": "2024-03-03",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 22855.96
+  },
+  {
+   "order_id": "O0191",
+   "date": "2024-06-03",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 21729.71
+  },
+  {
+   "order_id": "O0192",
+   "date": "2024-04-19",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2441.73
+  },
+  {
+   "order_id": "O0193",
+   "date": "2024-05-15",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 2.0,
+   "unit_price": 57114.19
+  },
+  {
+   "order_id": "O0194",
+   "date": "2024-04-16",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2498.46
+  },
+  {
+   "order_id": "O0195",
+   "date": "2024-05-17",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 22408.19
+  },
+  {
+   "order_id": "O0196",
+   "date": "2024-01-28",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": 1435.99
+  },
+  {
+   "order_id": "O0197",
+   "date": "2024-02-11",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 57016.07
+  },
+  {
+   "order_id": "O0198",
+   "date": "2024-05-07",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 6.0,
+   "unit_price": 21588.52
+  },
+  {
+   "order_id": "O0199",
+   "date": "2024-02-03",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 7.0,
+   "unit_price": 11993.43
+  },
+  {
+   "order_id": "O0200",
+   "date": "2024-01-15",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 3.0,
+   "unit_price": null
+  },
+  {
+   "order_id": "O0201",
+   "date": "2024-04-10",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": 1488.04
+  },
+  {
+   "order_id": "O0202",
+   "date": "2024-06-23",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2582.01
+  },
+  {
+   "order_id": "O0203",
+   "date": "2024-02-25",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2581.89
+  },
+  {
+   "order_id": "O0204",
+   "date": "2024-02-06",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21942.08
+  },
+  {
+   "order_id": "O0205",
+   "date": "2024-05-10",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2566.98
+  },
+  {
+   "order_id": "O0206",
+   "date": "2024-02-15",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 500.0,
+   "unit_price": 54769.37
+  },
+  {
+   "order_id": "O0207",
+   "date": "2024-05-19",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1481.0
+  },
+  {
+   "order_id": "O0208",
+   "date": "2024-02-06",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 7.0,
+   "unit_price": 12055.07
+  },
+  {
+   "order_id": "O0209",
+   "date": "2024-02-04",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 11641.61
+  },
+  {
+   "order_id": "O0210",
+   "date": "2024-06-27",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 53991.09
+  },
+  {
+   "order_id": "O0211",
+   "date": "2024-04-17",
+   "region": "North",
+   "product": "Tablet",
+   "quantity": -3.0,
+   "unit_price": 18371.75
+  },
+  {
+   "order_id": "O0212",
+   "date": "2024-02-21",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 2.0,
+   "unit_price": 22595.13
+  },
+  {
+   "order_id": "O0213",
+   "date": "2024-03-22",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 4.0,
+   "unit_price": 52561.89
+  },
+  {
+   "order_id": "O0214",
+   "date": "2024-04-18",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2558.21
+  },
+  {
+   "order_id": "O0215",
+   "date": "2024-01-09",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 7.0,
+   "unit_price": 1547.61
+  },
+  {
+   "order_id": "O0216",
+   "date": "2024-06-27",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 21879.43
+  },
+  {
+   "order_id": "O0217",
+   "date": "2024-03-27",
+   "region": "South",
+   "product": "Monitor",
+   "quantity": 2.0,
+   "unit_price": 11474.94
+  },
+  {
+   "order_id": "O0218",
+   "date": "2024-06-20",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 2.0,
+   "unit_price": 1527.44
+  },
+  {
+   "order_id": "O0219",
+   "date": "2024-05-22",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 21441.56
+  },
+  {
+   "order_id": "O0220",
+   "date": "2024-01-08",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": 1521.5
+  },
+  {
+   "order_id": "O0221",
+   "date": "2024-05-24",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 11851.95
+  },
+  {
+   "order_id": "O0222",
+   "date": "2024-04-03",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22301.76
+  },
+  {
+   "order_id": "O0223",
+   "date": "2024-06-07",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2439.53
+  },
+  {
+   "order_id": "O0224",
+   "date": "2024-04-18",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2494.13
+  },
+  {
+   "order_id": "O0225",
+   "date": "2024-02-20",
+   "region": "West",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2506.17
+  },
+  {
+   "order_id": "O0226",
+   "date": "2024-05-06",
+   "region": "North",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 55720.57
+  },
+  {
+   "order_id": "O0227",
+   "date": "2024-02-21",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2425.79
+  },
+  {
+   "order_id": "O0228",
+   "date": "2024-03-01",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 6.0,
+   "unit_price": 2615.51
+  },
+  {
+   "order_id": "O0229",
+   "date": "2024-04-15",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1468.37
+  },
+  {
+   "order_id": "O0230",
+   "date": "2024-02-29",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1470.9
+  },
+  {
+   "order_id": "O0231",
+   "date": "2024-06-17",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": null,
+   "unit_price": 17561.36
+  },
+  {
+   "order_id": "O0232",
+   "date": "2024-01-01",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1435.12
+  },
+  {
+   "order_id": "O0233",
+   "date": "2024-03-10",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 7.0,
+   "unit_price": 11907.51
+  },
+  {
+   "order_id": "O0234",
+   "date": "2024-01-07",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 3.0,
+   "unit_price": 12326.2
+  },
+  {
+   "order_id": "O0235",
+   "date": "2024-05-09",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 6.0,
+   "unit_price": 22461.05
+  },
+  {
+   "order_id": "O0236",
+   "date": "2024-04-09",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 53325.65
+  },
+  {
+   "order_id": "O0237",
+   "date": "2024-01-27",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 4.0,
+   "unit_price": 2409.23
+  },
+  {
+   "order_id": "O0238",
+   "date": "2024-01-14",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 6.0,
+   "unit_price": 21607.14
+  },
+  {
+   "order_id": "O0239",
+   "date": "2024-05-14",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2567.06
+  },
+  {
+   "order_id": "O0240",
+   "date": "2024-02-06",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 11985.69
+  },
+  {
+   "order_id": "O0241",
+   "date": "2024-05-31",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": 18761.73
+  },
+  {
+   "order_id": "O0242",
+   "date": "2024-02-29",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 22344.04
+  },
+  {
+   "order_id": "O0243",
+   "date": "2024-04-08",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2530.23
+  },
+  {
+   "order_id": "O0244",
+   "date": "2024-01-13",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2566.92
+  },
+  {
+   "order_id": "O0245",
+   "date": "2024-04-01",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 6.0,
+   "unit_price": 56376.42
+  },
+  {
+   "order_id": "O0246",
+   "date": "2024-01-06",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 8.0,
+   "unit_price": 17718.91
+  },
+  {
+   "order_id": "O0247",
+   "date": "2024-02-10",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 21465.42
+  },
+  {
+   "order_id": "O0248",
+   "date": "2024-06-15",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2484.41
+  },
+  {
+   "order_id": "O0249",
+   "date": "2024-06-24",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1498.39
+  },
+  {
+   "order_id": "O0250",
+   "date": "2024-03-19",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": 17355.1
+  },
+  {
+   "order_id": "O0251",
+   "date": "2024-06-12",
+   "region": "West",
+   "product": "Tablet",
+   "quantity": null,
+   "unit_price": 17894.4
+  },
+  {
+   "order_id": "O0252",
+   "date": "2024-02-06",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 2.0,
+   "unit_price": 2534.96
+  },
+  {
+   "order_id": "O0253",
+   "date": "2024-04-15",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 5.0,
+   "unit_price": 21198.57
+  },
+  {
+   "order_id": "O0254",
+   "date": "2024-05-07",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21203.68
+  },
+  {
+   "order_id": "O0255",
+   "date": "2024-06-09",
+   "region": "South",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": 17412.7
+  },
+  {
+   "order_id": "O0256",
+   "date": "2024-01-02",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2445.83
+  },
+  {
+   "order_id": "O0257",
+   "date": "2024-04-17",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 6.0,
+   "unit_price": 57539.4
+  },
+  {
+   "order_id": "O0258",
+   "date": "2024-02-14",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 1.0,
+   "unit_price": 1428.87
+  },
+  {
+   "order_id": "O0259",
+   "date": "2024-03-10",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2420.93
+  },
+  {
+   "order_id": "O0260",
+   "date": "2024-06-21",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 3.0,
+   "unit_price": 21263.11
+  },
+  {
+   "order_id": "O0261",
+   "date": "2024-04-27",
+   "region": "West",
+   "product": "Laptop",
+   "quantity": 6.0,
+   "unit_price": null
+  },
+  {
+   "order_id": "O0262",
+   "date": "2024-06-10",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 2.0,
+   "unit_price": 1427.26
+  },
+  {
+   "order_id": "O0263",
+   "date": "2024-02-04",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 21907.98
+  },
+  {
+   "order_id": "O0264",
+   "date": "2024-04-24",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 21258.43
+  },
+  {
+   "order_id": "O0265",
+   "date": "2024-06-15",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 4.0,
+   "unit_price": 21493.21
+  },
+  {
+   "order_id": "O0266",
+   "date": "2024-01-17",
+   "region": "East",
+   "product": "Laptop",
+   "quantity": 8.0,
+   "unit_price": 56608.42
+  },
+  {
+   "order_id": "O0267",
+   "date": "2024-06-06",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 8.0,
+   "unit_price": 11620.88
+  },
+  {
+   "order_id": "O0268",
+   "date": "2024-02-27",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 22257.68
+  },
+  {
+   "order_id": "O0269",
+   "date": "2024-03-16",
+   "region": "West",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 21793.89
+  },
+  {
+   "order_id": "O0270",
+   "date": "2024-01-06",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 2.0,
+   "unit_price": 1487.64
+  },
+  {
+   "order_id": "O0271",
+   "date": "2024-05-30",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": -3.0,
+   "unit_price": 2579.21
+  },
+  {
+   "order_id": "O0272",
+   "date": "2024-02-09",
+   "region": "West",
+   "product": "Phone",
+   "quantity": null,
+   "unit_price": 21254.01
+  },
+  {
+   "order_id": "O0273",
+   "date": "2024-06-27",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2605.95
+  },
+  {
+   "order_id": "O0274",
+   "date": "2024-01-05",
+   "region": "North",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 12472.19
+  },
+  {
+   "order_id": "O0275",
+   "date": "2024-01-20",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 5.0,
+   "unit_price": 18302.98
+  },
+  {
+   "order_id": "O0276",
+   "date": "2024-01-23",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 6.0,
+   "unit_price": 1432.42
+  },
+  {
+   "order_id": "O0277",
+   "date": "2024-05-02",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 4.0,
+   "unit_price": 55898.2
+  },
+  {
+   "order_id": "O0278",
+   "date": "2024-04-23",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1515.05
+  },
+  {
+   "order_id": "O0279",
+   "date": "2024-02-06",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 6.0,
+   "unit_price": 1540.83
+  },
+  {
+   "order_id": "O0280",
+   "date": "2024-01-19",
+   "region": "North",
+   "product": "Keyboard",
+   "quantity": 2.0,
+   "unit_price": 1457.07
+  },
+  {
+   "order_id": "O0281",
+   "date": "2024-02-17",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1568.0
+  },
+  {
+   "order_id": "O0282",
+   "date": "2024-01-29",
+   "region": "North",
+   "product": "Tablet",
+   "quantity": 420.0,
+   "unit_price": 18695.15
+  },
+  {
+   "order_id": "O0283",
+   "date": "2024-05-08",
+   "region": "South",
+   "product": "Laptop",
+   "quantity": 5.0,
+   "unit_price": 52878.96
+  },
+  {
+   "order_id": "O0284",
+   "date": "2024-06-11",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 8.0,
+   "unit_price": 2453.8
+  },
+  {
+   "order_id": "O0285",
+   "date": "2024-03-18",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 7.0,
+   "unit_price": 1429.87
+  },
+  {
+   "order_id": "O0286",
+   "date": "2024-03-01",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22728.08
+  },
+  {
+   "order_id": "O0287",
+   "date": "2024-04-04",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 7.0,
+   "unit_price": 22913.21
+  },
+  {
+   "order_id": "O0288",
+   "date": "2024-02-29",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 1.0,
+   "unit_price": 2622.45
+  },
+  {
+   "order_id": "O0289",
+   "date": "2024-02-02",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": null
+  },
+  {
+   "order_id": "O0290",
+   "date": "2024-01-16",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 7.0,
+   "unit_price": 12199.18
+  },
+  {
+   "order_id": "O0291",
+   "date": "2024-04-27",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 3.0,
+   "unit_price": 22392.49
+  },
+  {
+   "order_id": "O0292",
+   "date": "2024-05-23",
+   "region": "South",
+   "product": "Phone",
+   "quantity": 3.0,
+   "unit_price": 22154.33
+  },
+  {
+   "order_id": "O0293",
+   "date": "2024-04-03",
+   "region": "East",
+   "product": "Keyboard",
+   "quantity": 8.0,
+   "unit_price": 1567.86
+  },
+  {
+   "order_id": "O0294",
+   "date": "2024-05-01",
+   "region": "North",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2526.97
+  },
+  {
+   "order_id": "O0295",
+   "date": "2024-01-21",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 3.0,
+   "unit_price": 1475.36
+  },
+  {
+   "order_id": "O0296",
+   "date": "2024-04-08",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 1.0,
+   "unit_price": 12015.45
+  },
+  {
+   "order_id": "O0297",
+   "date": "2024-04-30",
+   "region": "East",
+   "product": "Monitor",
+   "quantity": 4.0,
+   "unit_price": 11422.4
+  },
+  {
+   "order_id": "O0298",
+   "date": "2024-04-21",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 7.0,
+   "unit_price": 1533.62
+  },
+  {
+   "order_id": "O0299",
+   "date": "2024-01-05",
+   "region": "South",
+   "product": "Keyboard",
+   "quantity": 5.0,
+   "unit_price": 1529.09
+  },
+  {
+   "order_id": "O0300",
+   "date": "2024-01-19",
+   "region": "East",
+   "product": "Tablet",
+   "quantity": 2.0,
+   "unit_price": 17857.89
+  },
+  {
+   "order_id": "O0009",
+   "date": "2024-03-30",
+   "region": "West",
+   "product": "Keyboard",
+   "quantity": 4.0,
+   "unit_price": 1430.0
+  },
+  {
+   "order_id": "O0045",
+   "date": "2024-03-11",
+   "region": "South",
+   "product": "Headphones",
+   "quantity": 7.0,
+   "unit_price": 2389.19
+  },
+  {
+   "order_id": "O0101",
+   "date": "2024-04-21",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 5.0,
+   "unit_price": 11795.32
+  },
+  {
+   "order_id": "O0161",
+   "date": "2024-04-04",
+   "region": "East",
+   "product": "Phone",
+   "quantity": 1.0,
+   "unit_price": 21926.57
+  },
+  {
+   "order_id": "O0223",
+   "date": "2024-06-07",
+   "region": "East",
+   "product": "Headphones",
+   "quantity": 5.0,
+   "unit_price": 2439.53
+  },
+  {
+   "order_id": "O0291",
+   "date": "2024-04-27",
+   "region": "North",
+   "product": "Phone",
+   "quantity": 3.0,
+   "unit_price": 22392.49
+  },
+  {
+   "order_id": "O0296",
+   "date": "2024-04-08",
+   "region": "West",
+   "product": "Monitor",
+   "quantity": 1.0,
+   "unit_price": 12015.45
+  }
+ ],
+ "meta": {
+  "source": "sales.csv",
+  "rows_loaded": 307
+ },
+ "notes": [
+  "Loaded 307 rows from sales.csv"
+ ]
+}

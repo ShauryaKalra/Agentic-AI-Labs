@@ -1,0 +1,30 @@
+SALES REPORT
+========================================
+Source file      : sales.csv
+Orders analysed  : 288
+Total revenue    : 20,397,334.16
+Average order    : 70,824.08
+Median order     : 34,843.36
+
+Revenue by region:
+  West       5,662,743.68  (28%)
+  South      5,497,913.58  (27%)
+  East       5,129,161.86  (25%)
+  North      4,107,515.04  (20%)
+
+Top products:
+  Laptop         8,569,298.55
+  Phone          6,094,363.92
+  Monitor        2,622,956.85
+
+Best month       : 2024-05 (4,119,591.39)
+Weakest month    : 2024-06 (2,256,568.82)
+
+Outliers removed: 4 order(s) worth 40,518,263.00 outside the normal range for their product.
+
+Processing log:
+  - Loaded 307 rows from sales.csv
+  - Validation found 29 problem cells across 307 rows: duplicate_order_ids=7, missing_quantity=8, missing_unit_price=6, non_positive_quantity=5, invalid_dates=3
+  - Cleaning (median): 307 rows -> 292 rows. exact_duplicates_removed=7, invalid_dates_removed=3, non_positive_rows_removed=5, quantity_filled=8, price_filled=6
+  - Calculated revenue for 292 rows, total 60,915,597.16
+  - Outliers (remove): 4 rows outside the per-product IQR fences (factor 1.5): ['O0023', 'O0112', 'O0206', 'O0282']

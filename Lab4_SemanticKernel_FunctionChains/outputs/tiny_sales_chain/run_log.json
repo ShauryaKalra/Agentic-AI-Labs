@@ -1,0 +1,30 @@
+[
+ {
+  "plugin": "DataPrep",
+  "function": "load_data",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0005917500020586886
+ },
+ {
+  "plugin": "DataPrep",
+  "function": "clean_data",
+  "ok": true,
+  "error": "",
+  "seconds": 0.002344417000131216
+ },
+ {
+  "plugin": "Analysis",
+  "function": "calculate_revenue",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0006803750002291054
+ },
+ {
+  "plugin": "Report",
+  "function": "generate_summary",
+  "ok": true,
+  "error": "",
+  "seconds": 0.0011476249928819016
+ }
+]
