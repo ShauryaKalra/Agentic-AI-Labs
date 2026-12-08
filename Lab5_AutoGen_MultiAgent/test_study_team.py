@@ -7,6 +7,7 @@ import asyncio
 import pytest
 from autogen_ext.models.replay import ReplayChatCompletionClient
 
+import llm_config
 from llm_config import ConfigError, load_settings
 from study_team import InputError, Request, check_quiz, explain_error, run_session, validate_request, verdict_of
 
@@ -104,6 +105,6 @@ def test_service_errors_become_plain_messages():
 
 def test_missing_key_gives_a_clear_message(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "groq")
-    monkeypatch.setenv("GROQ_API_KEY", "")  # an empty value also stops .env from filling it in
+    monkeypatch.setattr(llm_config, "_read_key", lambda name: None)  # ignore any real key (.env or Colab)
     with pytest.raises(ConfigError, match="GROQ_API_KEY"):
         load_settings()
