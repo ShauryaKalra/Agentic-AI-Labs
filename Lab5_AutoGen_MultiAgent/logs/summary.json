@@ -1,0 +1,143 @@
+{
+ "1": {
+  "title": "Simple task requiring agent collaboration",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "runs": [
+   {
+    "request": "Explain mean, median and mode",
+    "status": "approved",
+    "messages": 4,
+    "speakers": [
+     "Student",
+     "Tutor",
+     "Quiz_Generator",
+     "Evaluator"
+    ],
+    "note": "Text 'VERDICT: APPROVED' mentioned",
+    "quiz_check": [],
+    "tokens": [
+     1872,
+     1129
+    ]
+   }
+  ]
+ },
+ "2": {
+  "title": "Complex task requiring multiple agent interactions",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "runs": [
+   {
+    "request": "Teach me how a confusion matrix works and how to get precision, recall and F1 score from it, with numbers",
+    "status": "approved",
+    "messages": 4,
+    "speakers": [
+     "Student",
+     "Tutor",
+     "Quiz_Generator",
+     "Evaluator"
+    ],
+    "note": "Text 'VERDICT: APPROVED' mentioned",
+    "quiz_check": [],
+    "tokens": [
+     2267,
+     1540
+    ]
+   }
+  ]
+ },
+ "3": {
+  "title": "Task requiring feedback and response refinement",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "runs": [
+   {
+    "request": "Explain what a p-value means and the common mistakes people make about it",
+    "status": "approved",
+    "messages": 6,
+    "speakers": [
+     "Student",
+     "Tutor",
+     "Quiz_Generator",
+     "Evaluator",
+     "Quiz_Generator",
+     "Evaluator"
+    ],
+    "note": "Text 'VERDICT: APPROVED' mentioned",
+    "quiz_check": [],
+    "tokens": [
+     5340,
+     2867
+    ]
+   }
+  ]
+ },
+ "4": {
+  "title": "Invalid or incomplete user input",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "runs": [
+   {
+    "request": "(empty)",
+    "status": "rejected",
+    "messages": 0,
+    "speakers": [],
+    "note": "The request is empty. Tell me which topic you want to learn."
+   },
+   {
+    "request": "12345 ??",
+    "status": "rejected",
+    "messages": 0,
+    "speakers": [],
+    "note": "'12345 ??' does not look like a topic. Please describe what you want to learn."
+   },
+   {
+    "request": "Python lists",
+    "status": "rejected",
+    "messages": 0,
+    "speakers": [],
+    "note": "Number of quiz questions must be between 1 and 8."
+   },
+   {
+    "request": "help me study for tomorrow",
+    "status": "need_info",
+    "messages": 2,
+    "speakers": [
+     "Student",
+     "Tutor"
+    ],
+    "note": "Text 'NEED_INFO:' mentioned",
+    "quiz_check": [],
+    "tokens": [
+     304,
+     122
+    ]
+   }
+  ]
+ },
+ "5": {
+  "title": "Conversation termination and final response generation",
+  "model": "openai/gpt-oss-120b",
+  "provider": "groq",
+  "runs": [
+   {
+    "request": "Explain recursion with an example",
+    "status": "limit_reached",
+    "messages": 4,
+    "speakers": [
+     "Student",
+     "Tutor",
+     "Quiz_Generator",
+     "Evaluator"
+    ],
+    "note": "Maximum number of messages 4 reached, current message count: 4",
+    "quiz_check": [],
+    "tokens": [
+     1917,
+     1211
+    ]
+   }
+  ]
+ }
+}
