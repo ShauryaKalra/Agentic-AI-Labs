@@ -8,6 +8,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 | 2 | OpenAI API Integration with Python for Chat Completions | [Lab2_OpenAI_Chat_Completions](Lab2_OpenAI_Chat_Completions/) |
 | 3 | Creating a FastAPI Service with Custom Actions and OpenAPI Specification | [Lab3_FastAPI_DataScience](Lab3_FastAPI_DataScience/) |
 | 4 | Building a Semantic Kernel Service Wrapper with Function Chains | [Lab4_SemanticKernel_FunctionChains](Lab4_SemanticKernel_FunctionChains/) |
+| 5 | Building an AutoGen Multi-Agent System with Group Chat Collaboration | [Lab5_AutoGen_MultiAgent](Lab5_AutoGen_MultiAgent/) |
 | LCA | Build Your Own Intelligent AI Agent Using a Free API (Personal Expense Agent) | [LCA_Activities_AgenticAI](LCA_Activities_AgenticAI/) |
 
 ## Objectives
@@ -18,6 +19,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 - Let a model choose and call native Python functions, then run the same functions through Semantic Kernel.
 - Serve data science actions through a REST API with validation and an OpenAPI specification.
 - Register native functions as Semantic Kernel plugins and chain them behind a service wrapper.
+- Make several agents with different roles collaborate in an AutoGen group chat with clear stopping rules.
 
 ## Implementation steps
 1. **Lab 1:** write the configuration, set it up in a ChatGPT Project, run six test prompts, refine the instructions. A [platform note](Lab1_Custom_GPT_Assistant/README.md#platform-note) explains why a project is used.
@@ -25,12 +27,14 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 3. **LCA activity:** build a Personal Expense Agent with four native functions, JSON schemas and a function-calling loop on Groq, then wrap the functions as a Semantic Kernel plugin with a prompt-based function.
 4. **Lab 3:** build a FastAPI service over a student dataset with GET endpoints, three custom actions (marks analysis, outlier detection, mark prediction), validation, tests and the generated `openapi.json`.
 5. **Lab 4:** build seven native functions in three Semantic Kernel plugins, a service wrapper that runs them, and a six step chain that cleans, analyses and reports on messy sales data.
+6. **Lab 5:** build a Tutor, Quiz_Generator and Evaluator in an AutoGen group chat with revision loops, termination limits and five tested scenarios.
 
 ## Execution procedure
 - Lab 1 needs only a ChatGPT account. Follow the [Lab 1 README](Lab1_Custom_GPT_Assistant/README.md).
 - Lab 2 needs a Gemini API key. Open the notebook in Google Colab, add the secret `GEMINI_API_KEY` and run all cells. See the [Lab 2 README](Lab2_OpenAI_Chat_Completions/README.md).
 - The LCA activity needs a free Groq API key. Add the secret `GROQ_API_KEY` in Colab and run all cells. See the [activity README](LCA_Activities_AgenticAI/README.md).
 - Lab 3 and Lab 4 need no API key. `pip install -r requirements.txt`, then `uvicorn main:app --reload` (Lab 3) or `python main.py` (Lab 4). See the [Lab 3 README](Lab3_FastAPI_DataScience/README.md) and [Lab 4 README](Lab4_SemanticKernel_FunctionChains/README.md).
+- Lab 5 needs a free Groq API key. See the [Lab 5 README](Lab5_AutoGen_MultiAgent/README.md).
 
 ## Learning outcomes
 Each lab records its own: [Lab 1](Lab1_Custom_GPT_Assistant/test_prompts_and_evaluation.md#learning-outcomes), [Lab 2](Lab2_OpenAI_Chat_Completions/README.md#learning-outcomes) the [LCA activity](LCA_Activities_AgenticAI/README.md#learning-outcomes), [Lab 3](Lab3_FastAPI_DataScience/README.md#results-and-learning-outcomes) and [Lab 4](Lab4_SemanticKernel_FunctionChains/README.md#learning-outcomes).
@@ -45,6 +49,7 @@ Lab2_OpenAI_Chat_Completions/    code, notebook, tests, outputs
 LCA_Activities_AgenticAI/        agent, notebook, tests, diagram, reflection, outputs
 Lab3_FastAPI_DataScience/        FastAPI app, OpenAPI spec, data, tests, reflection
 Lab4_SemanticKernel_FunctionChains/  plugins, service wrapper, chains, data, tests, outputs, reflection
+Lab5_AutoGen_MultiAgent/         agents, group chat, notebook, logs, tests, diagram, reflection
 ```
 
 ## Security
