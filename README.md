@@ -49,8 +49,8 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 - Lab 5 needs a free Groq API key. See the [Lab 5 README](Lab5_AutoGen_MultiAgent/README.md).
 - Lab 6 needs no API key. It runs on `llama3.2` in Ollama. See the [Lab 6 run guide](Lab6/RUN_GUIDE.md).
 - Lab 7 needs no API key. `pip install -r requirements.txt`, then `python lab7_behavior_tree.py --scenario normal`. See the [Lab 7 README](Lab7/README.md).
-- Lab 8 needs a Gemini API key in `Lab8/.env` (copy `.env.example`). See the [Lab 8 README](Lab8/README.md).
-- Lab 9 needs a Gemini API key in `Lab9/.env`. The embeddings run locally. See the [Lab 9 README](Lab9/README.md).
+- Lab 8 needs a Gemini API key in `Lab8/.env` (copy `.env.example`). See the [Lab 8 run guide](Lab8/RUN_GUIDE.md).
+- Lab 9 needs a Gemini API key in `Lab9/.env`. The embeddings run locally. See the [Lab 9 run guide](Lab9/RUN_GUIDE.md).
 
 ## Learning outcomes
 Each lab records its own: [Lab 1](Lab1_Custom_GPT_Assistant/test_prompts_and_evaluation.md#learning-outcomes), [Lab 2](Lab2_OpenAI_Chat_Completions/README.md#learning-outcomes) the [LCA activity](LCA_Activities_AgenticAI/README.md#learning-outcomes), [Lab 3](Lab3_FastAPI_DataScience/README.md#results-and-learning-outcomes) and [Lab 4](Lab4_SemanticKernel_FunctionChains/README.md#learning-outcomes).
