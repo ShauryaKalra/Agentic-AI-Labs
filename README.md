@@ -1,6 +1,6 @@
 # Agentic AI Labs
 
-Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the same real-world assistant, a study planner for college students, first with instructions only and then in code. The LCA activity adds an agent with function calling. Labs 3 and 4 are data science services: a FastAPI API for student performance and a Semantic Kernel function chain for sales data. Lab 6 is a CrewAI placement preparation crew that runs on a local Ollama model. Lab 7 is a behaviour tree for a campus delivery robot, and Lab 8 is a campus help-desk assistant whose actions pass through control barriers.
+Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the same real-world assistant, a study planner for college students, first with instructions only and then in code. The LCA activity adds an agent with function calling. Labs 3 and 4 are data science services: a FastAPI API for student performance and a Semantic Kernel function chain for sales data. Lab 6 is a CrewAI placement preparation crew that runs on a local Ollama model. Lab 7 is a behaviour tree for a campus delivery robot, Lab 8 is a campus help-desk assistant whose actions pass through control barriers, and Lab 9 answers student questions from official PDFs with retrieval-augmented generation.
 
 | Lab | Topic | Folder |
 |---|---|---|
@@ -12,6 +12,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 | 6 | Implementing CrewAI Role-Based Agents with Task Coordination | [Lab6](Lab6/) |
 | 7 | Implementing Behavior Trees with Python for Autonomous Agents | [Lab7](Lab7/) |
 | 8 | Developing a GPT Assistant with Actions and Control Barriers | [Lab8](Lab8/) |
+| 9 | Building a RAG System with LangChain and a Vector Database | [Lab9](Lab9/) |
 | LCA | Build Your Own Intelligent AI Agent Using a Free API (Personal Expense Agent) | [LCA_Activities_AgenticAI](LCA_Activities_AgenticAI/) |
 
 ## Objectives
@@ -26,6 +27,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 - Coordinate role-based CrewAI agents through sequential and hierarchical processes, and observe them with logs, callbacks and usage metrics.
 - Control an autonomous agent with a behaviour tree of selectors, sequences, decorators and a blackboard.
 - Check every action a model proposes against control barriers before it runs, and log each decision.
+- Answer questions from documents with a LangChain RAG pipeline over a persisted Chroma vector store, with citations.
 
 ## Implementation steps
 1. **Lab 1:** write the configuration, set it up in a ChatGPT Project, run six test prompts, refine the instructions. A [platform note](Lab1_Custom_GPT_Assistant/README.md#platform-note) explains why a project is used.
@@ -37,6 +39,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 7. **Lab 6:** build a Job Market Analyst, Skill Gap Advisor and Study Plan Coach in CrewAI, chain their tasks with context, run them sequentially and under a Placement Officer manager, and log every run.
 8. **Lab 7:** build a delivery robot behaviour tree in py_trees with a battery priority branch, a retry and a timeout, and run five scenarios.
 9. **Lab 8:** build CampusBot with seven function-calling tools on Gemini's OpenAI compatible endpoint, six barrier checks with h(x) values, user confirmation for risky actions and a CSV action log.
+10. **Lab 9:** load three public PDFs, split and embed them with MiniLM into Chroma, answer with Gemini and citations, then evaluate 10 questions and compare chunk sizes, k and MMR.
 
 ## Execution procedure
 - Lab 1 needs only a ChatGPT account. Follow the [Lab 1 README](Lab1_Custom_GPT_Assistant/README.md).
@@ -47,6 +50,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 - Lab 6 needs no API key. It runs on `llama3.2` in Ollama. See the [Lab 6 run guide](Lab6/RUN_GUIDE.md).
 - Lab 7 needs no API key. `pip install -r requirements.txt`, then `python lab7_behavior_tree.py --scenario normal`. See the [Lab 7 README](Lab7/README.md).
 - Lab 8 needs a Gemini API key in `Lab8/.env` (copy `.env.example`). See the [Lab 8 README](Lab8/README.md).
+- Lab 9 needs a Gemini API key in `Lab9/.env`. The embeddings run locally. See the [Lab 9 README](Lab9/README.md).
 
 ## Learning outcomes
 Each lab records its own: [Lab 1](Lab1_Custom_GPT_Assistant/test_prompts_and_evaluation.md#learning-outcomes), [Lab 2](Lab2_OpenAI_Chat_Completions/README.md#learning-outcomes) the [LCA activity](LCA_Activities_AgenticAI/README.md#learning-outcomes), [Lab 3](Lab3_FastAPI_DataScience/README.md#results-and-learning-outcomes) and [Lab 4](Lab4_SemanticKernel_FunctionChains/README.md#learning-outcomes).
@@ -65,7 +69,8 @@ Lab5_AutoGen_MultiAgent/         agents, group chat, notebook, logs, tests, diag
 Lab6/                            CrewAI crew, tests, run guide, outputs, screenshots, report
 Lab7/                            behaviour tree, tests, scenario outputs, tree diagram, screenshots
 Lab8/                            assistant, barriers, test runner, tests, outputs, screenshots
+Lab9/                            RAG pipeline, document download, questions, tests, diagram, outputs
 ```
 
 ## Security
-No API keys or passwords are stored in this repository. Labs 3, 4, 6 and 7 need no keys. Keys are read from Google Colab Secrets or environment variables. `.env` files are ignored by Git.
+No API keys or passwords are stored in this repository. Labs 3, 4, 6 and 7 need no keys. Keys are read from Google Colab Secrets or environment variables. `.env` files and the Lab 9 `chroma_db/` are ignored by Git.

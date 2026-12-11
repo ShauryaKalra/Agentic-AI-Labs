@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+chroma_db/
+docs/*.pdf
+__pycache__/
+.pytest_cache/
+.venv/

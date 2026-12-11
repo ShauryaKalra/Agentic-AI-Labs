@@ -1,0 +1,23 @@
+digraph rag {
+  rankdir=LR; bgcolor="white"; fontname="Helvetica";
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#2f4858", fillcolor="#f3efe6"];
+  edge [color="#2f4858", fontname="Helvetica", fontsize=9];
+  subgraph cluster_index { label="Indexing (python lab9_rag.py build, once)"; style="rounded,dashed"; color="#9a8c73"; fontsize=10;
+    pdf [label="3 public PDFs\ndocs/"];
+    load [label="PyPDFLoader\none Document per page\nsource + page"];
+    split [label="RecursiveCharacterTextSplitter\nchunk 800, overlap 100"];
+    emb [label="all-MiniLM-L6-v2\n384-dim embeddings\n(runs locally)"];
+    db [label="Chroma\nchroma_db/ (persisted)", fillcolor="#e3d5b8"];
+    pdf -> load -> split -> emb -> db;
+  }
+  subgraph cluster_query { label="Answering a question"; style="rounded,dashed"; color="#9a8c73"; fontsize=10;
+    q [label="Student question", fillcolor="#dbe7e4"];
+    ret [label="Retriever\ntop k = 4\n(similarity or MMR)"];
+    prompt [label="Prompt\ncontext with [file, page]\nanswer only from context"];
+    llm [label="Gemini\ntemperature 0"];
+    ans [label="Answer with citations\nor 'I could not find this\nin the documents'", fillcolor="#dbe7e4"];
+    q -> ret -> prompt -> llm -> ans;
+  }
+  db -> ret [label="cosine distance", style=dashed];
+  q -> prompt [style=dotted, label="question"];
+}
