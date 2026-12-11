@@ -120,6 +120,7 @@ pytest -q                                # 18 offline tests with a fake model, n
 | File | What it holds |
 |---|---|
 | `lab10_prompts.py` | Topics, runs, automatic checks, judge, comparison, results table and chart |
+| `lab10_colab.ipynb` | The same steps in Google Colab, with the key from Colab secrets |
 | `prompts/v1.txt` to `prompts/v5.txt` | The five prompt versions |
 | `prompts/judge.txt` | The LLM-as-judge prompt (the rubric is inserted from `rubric.md`) |
 | `rubric.md` | The 5-criterion rubric with level descriptions |
