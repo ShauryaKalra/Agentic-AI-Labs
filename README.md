@@ -1,6 +1,6 @@
 # Agentic AI Labs
 
-Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the same real-world assistant, a study planner for college students, first with instructions only and then in code. The LCA activity adds an agent with function calling. Labs 3 and 4 are data science services: a FastAPI API for student performance and a Semantic Kernel function chain for sales data.
+Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the same real-world assistant, a study planner for college students, first with instructions only and then in code. The LCA activity adds an agent with function calling. Labs 3 and 4 are data science services: a FastAPI API for student performance and a Semantic Kernel function chain for sales data. Lab 6 is a CrewAI placement preparation crew that runs on a local Ollama model.
 
 | Lab | Topic | Folder |
 |---|---|---|
@@ -9,6 +9,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 | 3 | Creating a FastAPI Service with Custom Actions and OpenAPI Specification | [Lab3_FastAPI_DataScience](Lab3_FastAPI_DataScience/) |
 | 4 | Building a Semantic Kernel Service Wrapper with Function Chains | [Lab4_SemanticKernel_FunctionChains](Lab4_SemanticKernel_FunctionChains/) |
 | 5 | Building an AutoGen Multi-Agent System with Group Chat Collaboration | [Lab5_AutoGen_MultiAgent](Lab5_AutoGen_MultiAgent/) |
+| 6 | Implementing CrewAI Role-Based Agents with Task Coordination | [Lab6](Lab6/) |
 | LCA | Build Your Own Intelligent AI Agent Using a Free API (Personal Expense Agent) | [LCA_Activities_AgenticAI](LCA_Activities_AgenticAI/) |
 
 ## Objectives
@@ -20,6 +21,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 - Serve data science actions through a REST API with validation and an OpenAPI specification.
 - Register native functions as Semantic Kernel plugins and chain them behind a service wrapper.
 - Make several agents with different roles collaborate in an AutoGen group chat with clear stopping rules.
+- Coordinate role-based CrewAI agents through sequential and hierarchical processes, and observe them with logs, callbacks and usage metrics.
 
 ## Implementation steps
 1. **Lab 1:** write the configuration, set it up in a ChatGPT Project, run six test prompts, refine the instructions. A [platform note](Lab1_Custom_GPT_Assistant/README.md#platform-note) explains why a project is used.
@@ -28,6 +30,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 4. **Lab 3:** build a FastAPI service over a student dataset with GET endpoints, three custom actions (marks analysis, outlier detection, mark prediction), validation, tests and the generated `openapi.json`.
 5. **Lab 4:** build seven native functions in three Semantic Kernel plugins, a service wrapper that runs them, and a six step chain that cleans, analyses and reports on messy sales data.
 6. **Lab 5:** build a Tutor, Quiz_Generator and Evaluator in an AutoGen group chat with revision loops, termination limits and five tested scenarios.
+7. **Lab 6:** build a Job Market Analyst, Skill Gap Advisor and Study Plan Coach in CrewAI, chain their tasks with context, run them sequentially and under a Placement Officer manager, and log every run.
 
 ## Execution procedure
 - Lab 1 needs only a ChatGPT account. Follow the [Lab 1 README](Lab1_Custom_GPT_Assistant/README.md).
@@ -35,6 +38,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 - The LCA activity needs a free Groq API key. Add the secret `GROQ_API_KEY` in Colab and run all cells. See the [activity README](LCA_Activities_AgenticAI/README.md).
 - Lab 3 and Lab 4 need no API key. `pip install -r requirements.txt`, then `uvicorn main:app --reload` (Lab 3) or `python main.py` (Lab 4). See the [Lab 3 README](Lab3_FastAPI_DataScience/README.md) and [Lab 4 README](Lab4_SemanticKernel_FunctionChains/README.md).
 - Lab 5 needs a free Groq API key. See the [Lab 5 README](Lab5_AutoGen_MultiAgent/README.md).
+- Lab 6 needs no API key. It runs on `llama3.2` in Ollama. See the [Lab 6 run guide](Lab6/RUN_GUIDE.md).
 
 ## Learning outcomes
 Each lab records its own: [Lab 1](Lab1_Custom_GPT_Assistant/test_prompts_and_evaluation.md#learning-outcomes), [Lab 2](Lab2_OpenAI_Chat_Completions/README.md#learning-outcomes) the [LCA activity](LCA_Activities_AgenticAI/README.md#learning-outcomes), [Lab 3](Lab3_FastAPI_DataScience/README.md#results-and-learning-outcomes) and [Lab 4](Lab4_SemanticKernel_FunctionChains/README.md#learning-outcomes).
@@ -50,7 +54,8 @@ LCA_Activities_AgenticAI/        agent, notebook, tests, diagram, reflection, ou
 Lab3_FastAPI_DataScience/        FastAPI app, OpenAPI spec, data, tests, reflection
 Lab4_SemanticKernel_FunctionChains/  plugins, service wrapper, chains, data, tests, outputs, reflection
 Lab5_AutoGen_MultiAgent/         agents, group chat, notebook, logs, tests, diagram, reflection
+Lab6/                            CrewAI crew, tests, run guide, outputs, screenshots, report
 ```
 
 ## Security
-No API keys or passwords are stored in this repository. Labs 3 and 4 need no keys. Keys are read from Google Colab Secrets or environment variables. `.env` files are ignored by Git.
+No API keys or passwords are stored in this repository. Labs 3, 4 and 6 need no keys. Keys are read from Google Colab Secrets or environment variables. `.env` files are ignored by Git.
