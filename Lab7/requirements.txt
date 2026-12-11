@@ -1,0 +1,3 @@
+py_trees>=2.2
+pydot>=1.4      # optional, only for the tree image (also needs Graphviz installed)
+pytest>=8.0

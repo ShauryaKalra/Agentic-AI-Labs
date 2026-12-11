@@ -1,0 +1,247 @@
+========================================================================
+SCENARIO c) Obstacle on the path
+start: battery=80%  position=dock  parcel=waiting  route=A  obstacle=False
+========================================================================
+
+--- tick 1 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 80%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [*] -- driving to the office
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=80%  position=office  parcel=waiting  route=A  obstacle=False
+
+--- tick 2 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 80%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [*] -- running [status: 0 failure from 3]
+            {-} TravelLeg [*]
+                [o] FindPath [✓]
+                    --> PathClear [✓] -- route A clear
+                    --> SwitchRoute [-]
+                --> MoveToDestination [*] -- at main corridor, battery 75%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=75%  position=main corridor  parcel=carried  route=A  obstacle=False
+
+--- tick 3 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 75%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [*] -- running [status: 0 failure from 3]
+            {-} TravelLeg [*]
+                [o] FindPath [✓]
+                    --> PathClear [✓] -- route A clear
+                    --> SwitchRoute [-]
+                --> MoveToDestination [*] -- at library block, battery 70%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=70%  position=library block  parcel=carried  route=A  obstacle=False
+** world event at tick 4: blocked_routes = {'A'}
+
+--- tick 4 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 70%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [*] -- attempt failed [status: 1 failure from 3]
+            {-} TravelLeg [✕]
+                [o] FindPath [✓]
+                    --> PathClear [✓] -- route A clear
+                    --> SwitchRoute [-]
+                --> MoveToDestination [✕] -- blocked
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=70%  position=library block  parcel=carried  route=A  obstacle=True
+
+--- tick 5 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 70%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [*] -- running [status: 1 failure from 3]
+            {-} TravelLeg [*]
+                [o] FindPath [✓]
+                    --> PathClear [✕] -- route A blocked
+                    --> SwitchRoute [✓] -- now on route B
+                --> MoveToDestination [*] -- at lawn path, battery 65%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=65%  position=lawn path  parcel=carried  route=B  obstacle=False
+
+--- tick 6 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 65%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [*] -- running [status: 1 failure from 3]
+            {-} TravelLeg [*]
+                [o] FindPath [✓]
+                    --> PathClear [✕] -- route A blocked
+                    --> SwitchRoute [✓] -- now on route B
+                --> MoveToDestination [*] -- at admin block, battery 60%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=60%  position=admin block  parcel=carried  route=B  obstacle=False
+
+--- tick 7 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 60%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [*] -- running [status: 1 failure from 3]
+            {-} TravelLeg [*]
+                [o] FindPath [✓]
+                    --> PathClear [✕] -- route A blocked
+                    --> SwitchRoute [✓] -- now on route B
+                --> MoveToDestination [*] -- at goods lift, battery 55%
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=55%  position=goods lift  parcel=carried  route=B  obstacle=False
+
+--- tick 8 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 55%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [*]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [✓] -- succeeded [status: 1 failure from 3]
+            {-} TravelLeg [✓]
+                [o] FindPath [✓]
+                    --> PathClear [✕] -- route A blocked
+                    --> SwitchRoute [✓] -- now on route B
+                --> MoveToDestination [✓] -- arrived
+        --> DeliverParcel [✓] -- delivered
+        --> ReturnToDock [*] -- driving home
+    --> IdleAtDock [-]
+
+battery=48%  position=on the way to dock  parcel=delivered  route=B  obstacle=False
+
+--- tick 9 --- root: SUCCESS
+[o] Robot [✓]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 48%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [✓]
+        --> BatteryGuard [✓] -- battery 80%
+        --> ParcelAvailable [✓] -- parcel waiting
+        --> PickParcel [✓] -- parcel loaded
+        -^- Retry x3 [✓] -- succeeded [status: 1 failure from 3]
+            {-} TravelLeg [✓]
+                [o] FindPath [✓]
+                    --> PathClear [✕] -- route A blocked
+                    --> SwitchRoute [✓] -- now on route B
+                --> MoveToDestination [✓] -- arrived
+        --> DeliverParcel [✓] -- delivered
+        --> ReturnToDock [✓] -- home
+    --> IdleAtDock [-]
+
+battery=46%  position=dock  parcel=delivered  route=B  obstacle=False
+
+--- tick 10 --- root: SUCCESS
+[o] Robot [✓]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✕] -- success -> failure
+            --> BatteryOK [✓] -- battery 46%
+        -^- DockTimeout [-]
+            --> GoToDock [-]
+    {-} DeliveryJob [✕]
+        --> BatteryGuard [✓] -- battery 46%
+        --> ParcelAvailable [✕] -- parcel delivered
+        --> PickParcel [-] -- parcel loaded
+        -^- Retry x3 [-] -- succeeded [status: 1 failure from 3]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-] -- route A blocked
+                    --> SwitchRoute [-] -- now on route B
+                --> MoveToDestination [-] -- arrived
+        --> DeliverParcel [-] -- delivered
+        --> ReturnToDock [-] -- home
+    --> IdleAtDock [✓] -- idle at dock
+
+battery=46%  position=dock  parcel=delivered  route=B  obstacle=False
+
+event log:
+  - parcel picked up at the office
+  - world: blocked_routes = {'A'}
+  - blocked while moving on route A
+  - re-routing from A to B
+  - reached staff room B-12 by route B
+  - parcel delivered
+  - back at the dock, job done
+
+summary: 10 ticks, parcel delivered, ended at dock, battery 46%
+

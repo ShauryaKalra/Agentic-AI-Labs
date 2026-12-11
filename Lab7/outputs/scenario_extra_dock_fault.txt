@@ -1,0 +1,195 @@
+========================================================================
+SCENARIO e) Extra: low battery and the charger is broken
+start: battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+========================================================================
+
+--- tick 1 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.3499803659999827s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [-]
+        --> BatteryGuard [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 2 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.24878900999999587s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [-]
+        --> BatteryGuard [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 3 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.14738812299998472s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [-]
+        --> BatteryGuard [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 4 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.0435461499999974s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [-]
+        --> BatteryGuard [-]
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [-]
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 5 --- root: SUCCESS
+[o] Robot [✓]
+    [-] Recharge [✕]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [✕] -- timed out
+            --> GoToDock [-] -- dock not responding
+    {-} DeliveryJob [✕]
+        --> BatteryGuard [✕] -- battery 15% (low or charging)
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [✓] -- idle at dock
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 6 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.34998324000000025s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [✕]
+        --> BatteryGuard [✕] -- battery 15% (low or charging)
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [✓] -- idle at dock
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 7 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.24904930399998193s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [✕]
+        --> BatteryGuard [✕] -- battery 15% (low or charging)
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [✓] -- idle at dock
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+--- tick 8 --- root: RUNNING
+[o] Robot [*]
+    [-] Recharge [*]
+        -^- BatteryLow? [✓] -- failure -> success
+            --> BatteryOK [✕] -- battery 15% (low or charging)
+        -^- DockTimeout [*] -- time still ticking ... [remaining: 0.1479247689999852s]
+            --> GoToDock [*] -- dock not responding
+    {-} DeliveryJob [✕]
+        --> BatteryGuard [✕] -- battery 15% (low or charging)
+        --> ParcelAvailable [-]
+        --> PickParcel [-]
+        -^- Retry x3 [-]
+            {-} TravelLeg [-]
+                [o] FindPath [-]
+                    --> PathClear [-]
+                    --> SwitchRoute [-]
+                --> MoveToDestination [-]
+        --> DeliverParcel [-]
+        --> ReturnToDock [-]
+    --> IdleAtDock [✓] -- idle at dock
+
+battery=15%  position=dock  parcel=waiting  route=A  obstacle=False
+
+event log:
+  - battery 15%: heading to the dock
+  - battery 15%: heading to the dock
+
+summary: 8 ticks, parcel waiting, ended at dock, battery 15%
+

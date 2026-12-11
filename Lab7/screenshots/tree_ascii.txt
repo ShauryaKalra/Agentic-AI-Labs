@@ -1,0 +1,19 @@
+[o] Robot
+    [-] Recharge
+        -^- BatteryLow?
+            --> BatteryOK
+        -^- DockTimeout
+            --> GoToDock
+    {-} DeliveryJob
+        --> BatteryGuard
+        --> ParcelAvailable
+        --> PickParcel
+        -^- Retry x3
+            {-} TravelLeg
+                [o] FindPath
+                    --> PathClear
+                    --> SwitchRoute
+                --> MoveToDestination
+        --> DeliverParcel
+        --> ReturnToDock
+    --> IdleAtDock
