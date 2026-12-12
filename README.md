@@ -41,7 +41,7 @@ Lab work for the subject **Agentic AI** by Shaurya Kalra. Labs 1 and 2 build the
 7. **Lab 6:** build a Job Market Analyst, Skill Gap Advisor and Study Plan Coach in CrewAI, chain their tasks with context, run them sequentially and under a Placement Officer manager, and log every run.
 8. **Lab 7:** build a delivery robot behaviour tree in py_trees with a battery priority branch, a retry and a timeout, and run five scenarios.
 9. **Lab 8:** build CampusBot with seven function-calling tools on Gemini's OpenAI compatible endpoint, six barrier checks with h(x) values, user confirmation for risky actions and a CSV action log.
-10. **Lab 9:** load three public PDFs, split and embed them with MiniLM into Chroma, answer with Gemini and citations, then evaluate 10 questions and compare chunk sizes, k and MMR.
+10. **Lab 9:** load two public PDFs, split and embed them with MiniLM into Chroma, answer with Gemini and citations, then evaluate 10 questions and compare chunk sizes, k and MMR.
 11. **Lab 10:** write five versions of a CampusBot quiz prompt (baseline, role, JSON schema, few-shot, self-check), run each on 5 topics 3 times, check the JSON with Python, score with a rubric by hand and with an LLM judge, and compare.
 
 ## Execution procedure

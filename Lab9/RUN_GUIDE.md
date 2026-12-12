@@ -9,7 +9,7 @@ cd Lab9
 python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 pytest -q                       # 9 offline tests, should say 9 passed
 cp .env.example .env && open -e .env
-python download_docs.py         # the three public PDFs into docs/
+python download_docs.py         # the two public PDFs into docs/
 ```
 In TextEdit replace `your-key-here` with your key and save. If a PDF does not download, open its link from the README in your browser and save it into `Lab9/docs/` with the file name the script printed.
 
