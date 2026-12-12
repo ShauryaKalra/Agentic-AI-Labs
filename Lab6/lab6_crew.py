@@ -256,6 +256,10 @@ def run(process: Process) -> dict:
         task_callback=on_task_done,   # observability 2: our function after each task
         tracing=False,
     )
+    if os.getenv("GROQ_API_KEY"):
+        # Groq's free tier allows 8,000 tokens a minute on gpt-oss-120b. The manager
+        # run sends long prompts, so CrewAI is told to space out its requests.
+        crew_args["max_rpm"] = int(os.getenv("CREW_MAX_RPM", "2"))
     if hierarchical:
         # The manager is NOT in the agents list. Option used here: manager_agent.
         # (The other option from the brief is manager_llm=llm, where CrewAI makes
