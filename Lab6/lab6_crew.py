@@ -63,6 +63,35 @@ Has not used pandas, Power BI, Tableau or window functions. No portfolio yet.
 Can study about 4 hours a day for the next 2 weeks."""
 
 
+def wait_out_groq_rate_limits(max_tries: int = 8) -> None:
+    """Groq's free tier allows 8,000 tokens a minute on gpt-oss-120b, and the manager
+    run sends long prompts. When Groq answers "rate limit reached, try again in Xs",
+    wait that long and send the same request again instead of failing the whole crew.
+    CrewAI calls litellm.completion through the module, so wrapping it here is enough."""
+    import re
+    import time
+    import litellm
+
+    if getattr(litellm.completion, "_waits_out_rate_limits", False):
+        return
+    original = litellm.completion
+
+    def completion(*args, **kwargs):
+        for attempt in range(1, max_tries + 1):
+            try:
+                return original(*args, **kwargs)
+            except litellm.RateLimitError as err:
+                if attempt == max_tries:
+                    raise
+                found = re.search(r"try again in ([0-9.]+)s", str(err))
+                wait = float(found.group(1)) + 2 if found else 20.0
+                print(f"[rate limit] Groq asked to wait, sleeping {wait:.0f} s (try {attempt} of {max_tries})")
+                time.sleep(wait)
+
+    completion._waits_out_rate_limits = True
+    litellm.completion = completion
+
+
 def make_llm() -> LLM:
     """Groq if GROQ_API_KEY is set (works in Colab), otherwise llama3.2 in local Ollama.
 
@@ -70,6 +99,7 @@ def make_llm() -> LLM:
     OLLAMA_MODEL picks the local model if you pulled another one.
     """
     if os.getenv("GROQ_API_KEY"):
+        wait_out_groq_rate_limits()
         model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         return LLM(model=f"groq/{model}", api_key=os.environ["GROQ_API_KEY"], temperature=0.3)
     model = os.getenv("OLLAMA_MODEL", "llama3.2")
@@ -257,9 +287,9 @@ def run(process: Process) -> dict:
         tracing=False,
     )
     if os.getenv("GROQ_API_KEY"):
-        # Groq's free tier allows 8,000 tokens a minute on gpt-oss-120b. The manager
-        # run sends long prompts, so CrewAI is told to space out its requests.
-        crew_args["max_rpm"] = int(os.getenv("CREW_MAX_RPM", "2"))
+        # Groq's free tier allows 8,000 tokens a minute on gpt-oss-120b, so CrewAI is
+        # told to space out its requests (and make_llm waits out any rate limit).
+        crew_args["max_rpm"] = int(os.getenv("CREW_MAX_RPM", "4"))
     if hierarchical:
         # The manager is NOT in the agents list. Option used here: manager_agent.
         # (The other option from the brief is manager_llm=llm, where CrewAI makes
