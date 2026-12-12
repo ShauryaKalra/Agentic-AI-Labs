@@ -81,8 +81,8 @@ def wait_out_groq_rate_limits(max_tries: int = 8) -> None:
             try:
                 return original(*args, **kwargs)
             except litellm.RateLimitError as err:
-                if attempt == max_tries:
-                    raise
+                if attempt == max_tries or "too large" in str(err).lower():
+                    raise  # a request bigger than the whole minute's budget never fits
                 found = re.search(r"try again in ([0-9.]+)s", str(err))
                 wait = float(found.group(1)) + 2 if found else 20.0
                 print(f"[rate limit] Groq asked to wait, sleeping {wait:.0f} s (try {attempt} of {max_tries})")
@@ -101,7 +101,15 @@ def make_llm() -> LLM:
     if os.getenv("GROQ_API_KEY"):
         wait_out_groq_rate_limits()
         model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-        return LLM(model=f"groq/{model}", api_key=os.environ["GROQ_API_KEY"], temperature=0.3)
+        # A cap on each answer, and low reasoning, keep every request well under the
+        # free tier's 8,000 tokens a minute (Groq counts the cap as part of the request).
+        return LLM(
+            model=f"groq/{model}",
+            api_key=os.environ["GROQ_API_KEY"],
+            temperature=0.3,
+            max_tokens=int(os.getenv("GROQ_MAX_TOKENS", "2500")),
+            reasoning_effort="low",
+        )
     model = os.getenv("OLLAMA_MODEL", "llama3.2")
     # temperature 0.3: mostly steady answers, still a little variety in wording
     return LLM(model=f"ollama/{model}", base_url="http://localhost:11434", temperature=0.3)
