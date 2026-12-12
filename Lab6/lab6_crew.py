@@ -166,7 +166,10 @@ def build_agents(llm: LLM) -> dict[str, Agent]:
         goal="Get a correct, complete 2-week placement plan for the student by giving each task to the right team member and checking their work.",
         backstory=(
             "You run the university placement cell. You know what each member of your team is "
-            "good at, you hand out work clearly, and you send back anything that is incomplete."
+            "good at, you hand out work clearly, and you send back anything that is incomplete. "
+            "You never write a task's answer yourself: for every task you use the 'Delegate work "
+            "to coworker' tool to give it to the Job Market Analyst, the Skill Gap Advisor or the "
+            "Study Plan Coach, pass them all the context they need, and then check what they return."
         ),
         llm=llm,
         allow_delegation=True,
