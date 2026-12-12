@@ -2,9 +2,8 @@
 
 Due Dec 21. Commits after the due date do not count, so push before then. About an hour in total: half an hour of the script running, plus your own scoring.
 
-## 1. Gemini key (once)
-1. Go to aistudio.google.com, sign in, click **Get API key** and create a free key.
-2. While you are there, copy the exact name of a free Flash model from the model list (for example `gemini-3.6-flash`).
+## 1. Groq key (once)
+Go to console.groq.com, sign in, open **API Keys** and create a free key. The quizzes use `openai/gpt-oss-120b` and the judge uses `openai/gpt-oss-20b`; if Groq renames them, set `GROQ_MODEL` and `JUDGE_MODEL` in `.env`.
 
 ## 2. Python environment (once)
 ```bash
@@ -14,9 +13,9 @@ cd Lab10
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pytest -q                     # should say "18 passed"
+pytest -q                     # should say "21 passed"
 cp .env.example .env
-open -e .env                  # paste your key after GEMINI_API_KEY=, and set GEMINI_MODEL if the name differs
+open -e .env                  # paste your key after GROQ_API_KEY=
 ```
 `.env` is ignored by Git, so the key never gets pushed. Check with `git status`: `.env` must not show up.
 
@@ -24,7 +23,7 @@ open -e .env                  # paste your key after GEMINI_API_KEY=, and set GE
 ```bash
 python lab10_prompts.py run
 ```
-It prints one line per output, `[12/75] v1 | ... | run 3: 2140 chars`, and saves each one to `results.csv` straight away. If it stops (quota, Wi-Fi, laptop sleep), run the same command again and it carries on. If the free daily quota runs out, try again the next day, or switch `GEMINI_MODEL` to a Flash-Lite model.
+It prints one line per output, `[12/75] v1 | ... | run 3: 2140 chars`, and saves each one to `results.csv` straight away. If it stops (quota, Wi-Fi, laptop sleep), run the same command again and it carries on. If the free daily token quota runs out, try again the next day.
 
 Then:
 ```bash

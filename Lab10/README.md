@@ -9,7 +9,7 @@ CampusBot writes a 5-question MCQ quiz on any syllabus topic for 6th-semester st
 
 Instead of judging the prompt by feel, I wrote five prompt versions that each add one technique, ran every version on the same test set, and measured the outputs three ways: Python checks, my own rubric scores and an LLM-as-judge.
 
-Model: a free Gemini Flash model through Gemini's OpenAI compatible endpoint (`gemini-3.6-flash` by default, set `GEMINI_MODEL` to change it). Temperature 0.7 for the quizzes, 0 for the judge, 10 seconds between calls.
+Models: Groq's free tier through its OpenAI compatible endpoint. The quizzes come from `openai/gpt-oss-120b` at temperature 0.7, and the judge is a different model, `openai/gpt-oss-20b`, at temperature 0, so it isn't marking its own work. Both run with low reasoning effort and 20 seconds between calls to stay inside the free tokens-per-minute limit. `GROQ_MODEL` and `JUDGE_MODEL` change them, and a Gemini key still works as a fallback.
 
 ## Task 1: test set and rubric
 
@@ -106,8 +106,8 @@ Python 3.10 or later. Works the same in Google Colab. Step by step instructions 
 ```bash
 cd Lab10
 pip install -r requirements.txt
-cp .env.example .env                     # then put your Gemini key in .env (never commit it)
-python lab10_prompts.py run              # Task 3: 75 calls, roughly half an hour with the 10 s pause
+cp .env.example .env                     # then put your Groq key in .env (never commit it)
+python lab10_prompts.py run              # Task 3: 75 calls, roughly half an hour with the 20 s pause
 python lab10_prompts.py check            # Task 3: pass rate per version
 python lab10_prompts.py score-sheet      # Task 4a: outputs/to_score.md, then fill human_scores.csv
 python lab10_prompts.py judge            # Task 4b: 25 judge calls
@@ -135,4 +135,4 @@ pytest -q                                # 18 offline tests with a fake model, n
 | `test_lab10.py` | Offline tests: prompt files, every check, resumable runs, retries, judge parsing, the full pipeline on mock outputs |
 
 ## Security
-The key is read from `GEMINI_API_KEY` in `.env`, which is in `.gitignore` here and at the repository root. It is never printed or written to any output file.
+The key is read from `GROQ_API_KEY` in `.env`, which is in `.gitignore` here and at the repository root. It is never printed or written to any output file.

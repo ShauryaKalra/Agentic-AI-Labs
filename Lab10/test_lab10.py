@@ -34,8 +34,9 @@ class FakeClient:
         self.calls = []
         self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
 
-    def create(self, model, messages, temperature):
-        self.calls.append({"model": model, "prompt": messages[0]["content"], "temperature": temperature})
+    def create(self, model, messages, temperature, **extra):
+        self.calls.append({"model": model, "prompt": messages[0]["content"], "temperature": temperature,
+                           **extra})
         reply = self.replies.pop(0) if self.replies else quiz()
         if isinstance(reply, Exception):
             raise reply
@@ -230,3 +231,38 @@ def test_report_works_before_any_scoring(tmp_path):
                          tmp_path / "README.md", out)
     assert summary["avg_human"].isna().all()
     assert "not scored yet" in (out / "results_table.md").read_text()
+
+
+# ---------- provider and model switches ----------
+def test_groq_is_the_default_and_judge_is_a_different_model(monkeypatch):
+    for var in ["LLM_PROVIDER", "GROQ_MODEL", "JUDGE_MODEL", "PAUSE_SECONDS", "GEMINI_API_KEY"]:
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    assert lab.provider() == "groq"
+    assert lab.model_name() == "openai/gpt-oss-120b"
+    assert lab.judge_model_name() == "openai/gpt-oss-20b"
+    assert lab.default_pause() == 20
+    monkeypatch.delenv("GROQ_API_KEY")
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    assert lab.provider() == "gemini"
+
+
+def test_gpt_oss_calls_ask_for_low_reasoning(tmp_path):
+    client = FakeClient([quiz()])
+    lab.call_model(client, "openai/gpt-oss-120b", "hi", 0.7, sleep=lambda s: None)
+    assert client.calls[0]["extra_body"] == {"reasoning_effort": "low"}
+    client = FakeClient([quiz()])
+    lab.call_model(client, "other-model", "hi", 0.7, sleep=lambda s: None)
+    assert "extra_body" not in client.calls[0]
+
+
+def test_outputs_from_another_model_are_set_aside_not_mixed(tmp_path):
+    results = tmp_path / "results.csv"
+    lab.run_all(FakeClient([]), "old-model", results_path=results, sleep=lambda s: None,
+                versions=["v1"], topics=["t"], runs=2)
+    lab.run_all(FakeClient([]), "new-model", results_path=results, sleep=lambda s: None,
+                versions=["v1"], topics=["t"], runs=2)
+    rows = lab.read_csv(results)
+    assert len(rows) == 2 and {r["model"] for r in rows} == {"new-model"}
+    old = tmp_path / "results.old-model.old.csv"
+    assert old.exists() and len(lab.read_csv(old)) == 2

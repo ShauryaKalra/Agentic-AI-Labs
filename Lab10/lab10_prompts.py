@@ -3,8 +3,8 @@
 CampusBot has to write a 5-question MCQ quiz, as JSON, on any syllabus topic.
 Five prompt versions (prompts/v1.txt to v5.txt) each add one technique. This
 script runs every version on every topic 3 times, checks every output with
-Python, has Gemini score a sample as a judge, compares that with my own
-scores, and builds the results table and chart.
+Python, has a second model score a sample as a judge, compares that with my
+own scores, and builds the results table and chart.
 
 Steps (one command each, run them in this order):
 
@@ -18,8 +18,9 @@ Steps (one command each, run them in this order):
 run and judge are resumable: if a call fails or the free quota runs out,
 run the same command again later and it carries on where it stopped.
 
-The API key is read from GEMINI_API_KEY (put it in Lab10/.env, which Git
-ignores). It is never printed or saved.
+Models run on Groq's free tier through its OpenAI compatible endpoint: the
+key is read from GROQ_API_KEY (put it in Lab10/.env, which Git ignores). It is
+never printed or saved. GEMINI_API_KEY still works as a fallback.
 """
 from __future__ import annotations
 
@@ -65,7 +66,7 @@ SHORT_NAMES = {"v1": "Baseline", "v2": "Role", "v3": "Schema", "v4": "Few-shot",
 RUNS = 3
 TEMPERATURE = 0.7          # generation temperature, fixed by the brief
 JUDGE_TEMPERATURE = 0.0    # the judge should be as repeatable as possible
-PAUSE_SECONDS = 10         # time.sleep(10) between calls for the free tier
+PAUSE_SECONDS = 20         # default gap between calls (Groq: 20 s, Gemini: 10 s)
 SCORED_RUN = 1             # Task 4 scores run 1 of every version x topic (25 outputs)
 
 # Task 1b: the five rubric criteria (full level descriptions are in rubric.md)
@@ -82,25 +83,68 @@ RESULT_FIELDS = ["version", "topic", "run", "output", "model", "temperature", "s
 
 
 # ---------------------------------------------------------------------------
-# 2. Talking to Gemini through its OpenAI compatible endpoint
+# 2. Talking to the model through an OpenAI compatible endpoint
 # ---------------------------------------------------------------------------
-def make_client():
-    """OpenAI client pointed at Gemini. The key only ever comes from the environment."""
+PROVIDERS = {
+    # provider: (key variable, base url, model variable, default model, judge default)
+    "groq": ("GROQ_API_KEY", "https://api.groq.com/openai/v1",
+             "GROQ_MODEL", "openai/gpt-oss-120b", "openai/gpt-oss-20b"),
+    "gemini": ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai/",
+               "GEMINI_MODEL", "gemini-3.6-flash", "gemini-3.6-flash"),
+}
+DEFAULT_PAUSE = {"groq": 20, "gemini": 10}  # groq's limit that bites is tokens per minute
+
+
+def load_env() -> None:
     try:
         from dotenv import load_dotenv
         load_dotenv(HERE / ".env")
     except ImportError:
         pass
-    key = os.getenv("GEMINI_API_KEY")
+
+
+def provider() -> str:
+    """groq unless LLM_PROVIDER says otherwise or only a Gemini key is set."""
+    load_env()
+    chosen = os.getenv("LLM_PROVIDER", "").strip().lower()
+    if chosen in PROVIDERS:
+        return chosen
+    if not os.getenv("GROQ_API_KEY") and os.getenv("GEMINI_API_KEY"):
+        return "gemini"
+    return "groq"
+
+
+def make_client():
+    """OpenAI client pointed at Groq (or Gemini). The key only ever comes from the environment."""
+    key_var, base_url, *_ = PROVIDERS[provider()]
+    key = os.getenv(key_var)
     if not key:
-        sys.exit("GEMINI_API_KEY is not set. Copy .env.example to .env and paste your key there.")
+        sys.exit(f"{key_var} is not set. Copy .env.example to .env and paste your key there.")
     from openai import OpenAI
-    return OpenAI(api_key=key, base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
+    return OpenAI(api_key=key, base_url=base_url)
 
 
 def model_name() -> str:
-    """Free Flash model from AI Studio. Change it with GEMINI_MODEL in .env."""
-    return os.getenv("GEMINI_MODEL", "gemini-3.6-flash")
+    """Model for the 75 quizzes. Change it with GROQ_MODEL (or GEMINI_MODEL) in .env."""
+    _, _, model_var, default, _ = PROVIDERS[provider()]
+    return os.getenv(model_var, default)
+
+
+def judge_model_name() -> str:
+    """Judge model. A different model from the generator, so it is not marking its own work."""
+    _, _, model_var, _, default = PROVIDERS[provider()]
+    return os.getenv("JUDGE_MODEL", default)
+
+
+def default_pause() -> float:
+    return float(os.getenv("PAUSE_SECONDS", DEFAULT_PAUSE[provider()]))
+
+
+def extra_args(model: str) -> dict:
+    """gpt-oss models think before answering; low effort keeps each call inside the free token limits."""
+    if model.startswith("openai/gpt-oss"):
+        return {"extra_body": {"reasoning_effort": "low"}}
+    return {}
 
 
 def is_rate_limit(err: Exception) -> bool:
@@ -118,6 +162,7 @@ def call_model(client, model: str, prompt: str, temperature: float,
                 model=model,
                 messages=[{"role": "user", "content": prompt}],
                 temperature=temperature,
+                **extra_args(model),
             )
             return resp.choices[0].message.content or ""
         except Exception as err:  # the API raises different classes for 429, 500, timeouts
@@ -159,10 +204,27 @@ def append_row(path: Path, fields: list[str], row: dict) -> None:
         writer.writerow(row)
 
 
+def set_aside_other_model(path: Path, model: str) -> None:
+    """If a saved file came from a different model, rename it so the new run starts clean.
+
+    Mixing two models in one experiment would make the versions incomparable.
+    Nothing is deleted: the old file stays next to it with the model in its name.
+    """
+    rows = read_csv(path)
+    used = {r.get("model") or "unknown" for r in rows}
+    if rows and used != {model}:
+        tag = re.sub(r"[^A-Za-z0-9.-]+", "_", "_".join(sorted(used)))
+        old = path.with_name(f"{path.stem}.{tag}.old.csv")
+        path.rename(old)
+        print(f"{path.name} was made with {', '.join(sorted(used))}; moved it to {old.name} "
+              f"and starting fresh with {model}")
+
+
 def run_all(client, model: str, results_path: Path = RESULTS_CSV, pause: float = PAUSE_SECONDS,
             sleep: Callable[[float], None] = time.sleep, versions=VERSIONS, topics=TOPICS,
             runs: int = RUNS, max_failures: int = 3) -> int:
     """Generate all outputs. Skips (version, topic, run) rows that are already saved."""
+    set_aside_other_model(results_path, model)
     done = {(r["version"], r["topic"], r["run"]) for r in read_csv(results_path)}
     jobs = [(v, t, str(n)) for v in versions for t in topics for n in range(1, runs + 1)]
     todo = [j for j in jobs if j not in done]
@@ -370,7 +432,7 @@ def parse_judge(text: str) -> dict:
     return out
 
 
-JUDGE_FIELDS = ["version", "topic", "run", *CRITERIA, *[f"{c}_reason" for c in CRITERIA], "judge_raw"]
+JUDGE_FIELDS = ["version", "topic", "run", *CRITERIA, *[f"{c}_reason" for c in CRITERIA], "model", "judge_raw"]
 
 
 def judge_all(client, model: str, results_path: Path = RESULTS_CSV, judge_path: Path | None = None,
@@ -380,6 +442,7 @@ def judge_all(client, model: str, results_path: Path = RESULTS_CSV, judge_path: 
     judge_path.parent.mkdir(exist_ok=True)
     template = (PROMPTS_DIR / "judge.txt").read_text(encoding="utf-8")
     rubric = RUBRIC_FILE.read_text(encoding="utf-8")
+    set_aside_other_model(judge_path, model)
     done = {(r["version"], r["topic"], r["run"]) for r in read_csv(judge_path)}
     todo = [r for r in scored_rows(results_path) if (r["version"], r["topic"], r["run"]) not in done]
     print(f"{len(done)} judged already, {len(todo)} to go")
@@ -395,7 +458,8 @@ def judge_all(client, model: str, results_path: Path = RESULTS_CSV, judge_path: 
             print(f"  {r['version']} | {r['topic']}: judge failed ({err}); run judge again later")
             continue
         append_row(judge_path, JUDGE_FIELDS, {"version": r["version"], "topic": r["topic"],
-                                              "run": r["run"], **scores, "judge_raw": raw})
+                                              "run": r["run"], **scores, "model": model,
+                                              "judge_raw": raw})
         made += 1
         print(f"  {r['version']} | {r['topic']}: " + ", ".join(f"{c} {scores[c]}" for c in CRITERIA))
     return made
@@ -595,17 +659,18 @@ def report(results_path: Path = RESULTS_CSV, human_path: Path = HUMAN_CSV, judge
 def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="Lab 10 prompt engineering experiment")
     parser.add_argument("step", choices=["run", "check", "score-sheet", "judge", "compare", "report"])
-    parser.add_argument("--pause", type=float, default=PAUSE_SECONDS, help="seconds between API calls")
+    parser.add_argument("--pause", type=float, default=None, help="seconds between API calls")
     args = parser.parse_args(argv)
     OUT_DIR.mkdir(exist_ok=True)
+    pause = args.pause if args.pause is not None else default_pause()
     if args.step == "run":
-        run_all(make_client(), model_name(), pause=args.pause)
+        run_all(make_client(), model_name(), pause=pause)
     elif args.step == "check":
         check_all()
     elif args.step == "score-sheet":
         make_score_sheet()
     elif args.step == "judge":
-        judge_all(make_client(), model_name(), pause=args.pause)
+        judge_all(make_client(), judge_model_name(), pause=pause)
     elif args.step == "compare":
         compare()
     elif args.step == "report":
