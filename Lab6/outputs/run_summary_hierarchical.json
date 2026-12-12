@@ -1,0 +1,32 @@
+{
+  "process": "hierarchical",
+  "model": "groq/openai/gpt-oss-120b",
+  "seconds": 43.6,
+  "usage_metrics": {
+    "total_tokens": 75176,
+    "prompt_tokens": 48444,
+    "cached_prompt_tokens": 512,
+    "completion_tokens": 26732,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 42
+  },
+  "tasks": [
+    {
+      "name": "Extract top skills",
+      "agent": "Placement Officer"
+    },
+    {
+      "name": "Find skill gaps",
+      "agent": "Placement Officer"
+    },
+    {
+      "name": "Write 2-week plan",
+      "agent": "Placement Officer"
+    }
+  ],
+  "plan_file": "riya_plan_hierarchical.md",
+  "log_file": "crew_log_hierarchical.txt",
+  "finished_at": "2026-12-12T03:45:01",
+  "final_answer_preview": "**14\u2011Day Study Plan for Riya**  \n*Goal: Close high\u2011priority gaps (SQL\u202fGROUP\u202fBY & window functions, Python\u202fpandas, a BI tool) and build a small portfolio. 4\u202fhrs\u202f/\u202fday.*\n\n---\n\n## Week\u202f1 \u2013 Foundations & Core Skills  \n\n| Day | Topic | What to Study (\u22482\u202fhrs) | Free Resource (type) | Small Practice Task ("
+}

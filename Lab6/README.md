@@ -7,7 +7,7 @@ Registration number: 24215223
 ## Application: Placement Preparation Crew
 Riya is a final-year student who wants a Data Analyst job. She knows Python basics, SQL basics and Excel. A crew of agents reads a Data Analyst job post, finds the gaps in her profile and writes a 2-week placement plan.
 
-The model is `llama3.2` running locally in Ollama, so no API key is needed.
+The submitted runs used `openai/gpt-oss-120b` on Groq, run in Google Colab with the key stored as a Colab secret. Without a Groq key the same code uses `llama3.2` in Ollama on your own computer, so no key is needed for a local run.
 
 ## Agent and task design
 | Agent | Role | Goal | Task | Context received |
@@ -17,7 +17,8 @@ The model is `llama3.2` running locally in Ollama, so no API key is needed.
 | Study Plan Coach | Study planner | Turn the gaps into a 14-day plan | Write the 2-week plan, saved to `riya_plan.md` | Skill Gap Advisor's output |
 | Placement Officer | Manager (hierarchical run only) | Give each task to the right member and check the work | Assigns and reviews all three tasks | Everything the workers return |
 
-- All three workers have `allow_delegation=False` and `verbose=True`. `max_iter=3` stops a small local model from looping.
+- All three workers have `allow_delegation=False` and `verbose=True`. `max_iter=3` stops a model from looping. The manager has `max_iter=5`.
+- On Groq the crew sets `max_rpm=4`, caps each answer at 2,500 tokens with low reasoning effort, and waits and retries when Groq returns a rate-limit error. The free tier allows 8,000 tokens a minute.
 - Each task has a `description` and an `expected_output`. `context=[...]` passes the earlier task's output into the next task's prompt.
 - `{job_post}` and `{profile}` are filled in by `crew.kickoff(inputs={...})`.
 
@@ -34,6 +35,22 @@ All three options from the brief are used:
 All callback lines are also saved in `outputs/callback_events.txt`, with a timestamp. The first line of each run prints the computer name and system username.
 
 ## Installation and execution
+### In Google Colab with Groq (used for the submitted runs)
+1. Add a Colab secret named `GROQ_API_KEY` with your Groq key and allow the notebook to read it. Never paste the key into a cell.
+2. Run:
+   ```python
+   !git clone https://github.com/ShauryaKalra/Agentic-AI-Labs.git /content/labs
+   %cd /content/labs/Lab6
+   !pip install -q -r requirements.txt
+   from google.colab import userdata
+   import os
+   os.environ["GROQ_API_KEY"] = userdata.get("GROQ_API_KEY")
+   !python lab6_crew.py --process sequential
+   !python lab6_crew.py --process hierarchical
+   ```
+   `GROQ_MODEL` changes the model (default `openai/gpt-oss-120b`).
+
+### On your own computer with Ollama
 1. Install Ollama from https://ollama.com, then:
    ```bash
    ollama pull llama3.2
@@ -60,28 +77,32 @@ All callback lines are also saved in `outputs/callback_events.txt`, with a times
 | `outputs/crew_log.txt`, `outputs/crew_log_hierarchical.txt` | CrewAI log files |
 | `outputs/run_summary.json`, `outputs/run_summary_hierarchical.json` | Time and token usage |
 | `outputs/callback_events.txt` | Everything the callbacks printed |
+| `outputs/crew_verbose_hierarchical.txt` | Verbose output of the hierarchical run, box borders removed |
 | `screenshots/` | Verbose output and final plan for both runs |
 
 ## Results
-<!-- FILL AFTER RUNNING: copy the numbers from outputs/run_summary*.json -->
-| Process | Time (s) | Total tokens | Plan file | Notes |
-|---|---|---|---|---|
-| Sequential | _fill_ | _fill_ | `outputs/riya_plan.md` | _fill_ |
-| Hierarchical | _fill_ | _fill_ | `outputs/riya_plan_hierarchical.md` | _fill_ |
+Both runs: Google Colab, user `root`, 12 Dec 2026, model `groq/openai/gpt-oss-120b`.
+
+| Process | Time (s) | Total tokens | Requests | Plan file | Notes |
+|---|---|---|---|---|---|
+| Sequential | 8.1 | 14,565 | 9 | `outputs/riya_plan.md` | Each worker did its own task. Words per task: 71, 243, 875 |
+| Hierarchical | 43.6 | 75,176 | 42 | `outputs/riya_plan_hierarchical.md` | Placement Officer delegated 6 times. One 27 s wait for the Groq rate limit. Words per task: 96, 276, 1063 |
+
+`task_callback` reports "finished by Placement Officer" for every hierarchical task, because CrewAI records the manager as the agent of each task. The delegation shows in `outputs/crew_verbose_hierarchical.txt` as `Tool: delegate_work_to_coworker` lines followed by the worker's name.
 
 ### Screenshots
-<!-- FILL: add your own screenshots, they must show your username or a timestamp -->
-- `screenshots/sequential_verbose.png`
-- `screenshots/sequential_plan.png`
-- `screenshots/hierarchical_delegation.png`
-- `screenshots/hierarchical_plan.png`
+Each screenshot shows `whoami` (root, the Colab user) and the date.
+- `screenshots/sequential_verbose.jpg`: start of the sequential run with the verbose output
+- `screenshots/sequential_plan.jpg`: callback lines, run summary and the start of the plan
+- `screenshots/hierarchical_delegation.jpg`: the Placement Officer handing each task to a worker
+- `screenshots/hierarchical_plan.jpg`: hierarchical run summary and the start of its plan
 
 ## Comparison of the two processes
-<!-- FILL AFTER RUNNING: 150 to 200 words. Answer from what you saw:
-1. Which process gave the better plan? (all 14 days present? gaps covered in priority order?)
-2. Which took longer? (seconds and tokens from the table above)
-3. Where did you see delegation? (STEP lines for the Placement Officer, "Delegate work to coworker" in the verbose output)
-4. Any problems with llama3.2 as a manager (looping, skipping a worker, answering itself) -->
+<!-- DRAFT for Shaurya to check and put in your own words before submitting -->
+Both processes produced a full 14-day plan with the high-priority gaps first and a mock interview on Day 14. The sequential run was much cheaper: 8.1 seconds and 14,565 tokens against 43.6 seconds and 75,176 tokens for the hierarchical run, about five times the tokens. The extra cost comes from the manager. It reads each task, writes a brief for a worker, reads the answer and checks it, so every task needs several more model calls (42 requests against 9). The hierarchical plan was more practical. It used real sample datasets (Chinook and Titanic), added a mini-project and a GitHub portfolio day, and put the BI tool in the high-priority group. It also made one mistake: the manager marked communication as "already has" although the profile says nothing about it, so the plan has no communication practice. The sequential plan kept communication and gave statistics two days. Delegation was visible in the verbose log as six "delegate work to coworker" calls. In my first hierarchical run the manager wrote every answer itself, and it only delegated after its backstory told it to.
 
 ## Learnings
-<!-- FILL: two or three points from your own runs -->
+<!-- DRAFT for Shaurya to check -->
+- A manager agent does not delegate just because the process is hierarchical. It answered all three tasks itself until its backstory told it to use the delegate tool for every task.
+- Hierarchical runs cost far more tokens, so on a free API tier they hit rate limits. Capping answer length and waiting on a rate-limit error made the run finish.
+- Hosted model lists change. Groq had removed the model I planned to use, so the model name should be a setting, not fixed in the code.

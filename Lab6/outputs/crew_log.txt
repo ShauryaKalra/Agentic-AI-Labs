@@ -1,0 +1,153 @@
+2026-12-12 03:34:21: task_name="Extract top skills", task="Read this job post:
+Data Analyst (Graduate), Bengaluru, hybrid.
+We are looking for a graduate Data Analyst to join our business insights team.
+Responsibilities: write SQL queries to pull and join data from our sales database;
+clean and analyse data in Python (pandas); build dashboards in Power BI or Tableau;
+track KPIs and explain trends to business teams; run simple A/B test analysis.
+Requirements: strong SQL (joins, GROUP BY, window functions); Python with pandas;
+one BI tool (Power BI or Tableau); basic statistics (mean, variance, hypothesis
+testing); advanced Excel (pivot tables, XLOOKUP); clear written and spoken
+communication. Nice to have: Git, a portfolio of 2 to 3 data projects.
+
+List the 5 most important skills for this job, most important first. For each skill give one line saying where the post asks for it.", agent="Job Market Analyst", status="started"
+2026-12-12 03:34:23: task_name="Extract top skills", task="Read this job post:
+Data Analyst (Graduate), Bengaluru, hybrid.
+We are looking for a graduate Data Analyst to join our business insights team.
+Responsibilities: write SQL queries to pull and join data from our sales database;
+clean and analyse data in Python (pandas); build dashboards in Power BI or Tableau;
+track KPIs and explain trends to business teams; run simple A/B test analysis.
+Requirements: strong SQL (joins, GROUP BY, window functions); Python with pandas;
+one BI tool (Power BI or Tableau); basic statistics (mean, variance, hypothesis
+testing); advanced Excel (pivot tables, XLOOKUP); clear written and spoken
+communication. Nice to have: Git, a portfolio of 2 to 3 data projects.
+
+List the 5 most important skills for this job, most important first. For each skill give one line saying where the post asks for it.", agent="Job Market Analyst", status="completed", output="1. **Strong SQL (joins, GROUP BY, window functions)** – required: “strong SQL (joins, GROUP BY, window functions)”.  
+2. **Python with pandas** – required: “Python with pandas”.  
+3. **One BI tool (Power BI or Tableau)** – required: “one BI tool (Power BI or Tableau)”.  
+4. **Basic statistics (mean, variance, hypothesis testing)** – required: “basic statistics (mean, variance, hypothesis testing)”.  
+5. **Clear written and spoken communication** – required: “clear written and spoken communication”."
+2026-12-12 03:34:23: task_name="Find skill gaps", task="You have the top 5 skills for the job (in your context). Compare them with this student profile:
+Riya, final-year B.Sc. student. Knows Python basics (loops, functions, lists),
+SQL basics (SELECT, WHERE, simple joins) and Excel (formulas, basic charts).
+Has not used pandas, Power BI, Tableau or window functions. No portfolio yet.
+Can study about 4 hours a day for the next 2 weeks.
+
+For each skill say: already has it, partly has it, or missing. Then list the gaps by priority (High, Medium, Low) with a one-line reason.", agent="Skill Gap Advisor", status="started"
+2026-12-12 03:34:25: task_name="Find skill gaps", task="You have the top 5 skills for the job (in your context). Compare them with this student profile:
+Riya, final-year B.Sc. student. Knows Python basics (loops, functions, lists),
+SQL basics (SELECT, WHERE, simple joins) and Excel (formulas, basic charts).
+Has not used pandas, Power BI, Tableau or window functions. No portfolio yet.
+Can study about 4 hours a day for the next 2 weeks.
+
+For each skill say: already has it, partly has it, or missing. Then list the gaps by priority (High, Medium, Low) with a one-line reason.", agent="Skill Gap Advisor", status="completed", output="**Skill‑vs‑Student Table**
+
+| # | Required Skill | Student’s Level |
+|---|----------------|-----------------|
+| 1 | Strong SQL (joins, **GROUP BY**, **window functions**) | **Partly has it** – knows SELECT, WHERE and simple joins, but lacks GROUP BY and window functions. |
+| 2 | Python with **pandas** | **Partly has it** – comfortable with core Python syntax, but has never used pandas. |
+| 3 | One BI tool (Power BI or Tableau) | **Missing** – no exposure to any BI visualization platform. |
+| 4 | Basic statistics (mean, variance, hypothesis testing) | **Missing** – no mention of statistical concepts. |
+| 5 | Clear written and spoken communication | **Missing** – no evidence of demonstrated communication ability. |
+
+---
+
+**Priority List of Gaps**
+
+| Priority | Gap | One‑line Reason |
+|----------|-----|-----------------|
+| **High** | Strong SQL (GROUP BY, window functions) | Core for data extraction; without it you can’t build robust queries. |
+| **High** | Python with pandas | Essential for data cleaning & analysis; pandas is the de‑facto library. |
+| **Medium** | One BI tool (Power BI or Tableau) | Needed to turn analysis into dashboards; can be learned with focused tutorials. |
+| **Medium** | Basic statistics (mean, variance, hypothesis testing) | Required to interpret results and support data‑driven decisions. |
+| **Low** | Clear written and spoken communication | Important for presenting insights, but can be polished later while you build the technical foundation. |"
+2026-12-12 03:34:25: task_name="Write 2-week plan", task="Using the prioritised skill gaps (in your context) and the student's time available (Riya, final-year B.Sc. student. Knows Python basics (loops, functions, lists),
+SQL basics (SELECT, WHERE, simple joins) and Excel (formulas, basic charts).
+Has not used pandas, Power BI, Tableau or window functions. No portfolio yet.
+Can study about 4 hours a day for the next 2 weeks.), write a 14-day study plan. High priority gaps come first. Each day: topic, what to study, one free resource type, and a small practice task. Day 14 is a mock interview and portfolio review.", agent="Study Plan Coach", status="started"
+2026-12-12 03:34:29: task_name="Write 2-week plan", task="Using the prioritised skill gaps (in your context) and the student's time available (Riya, final-year B.Sc. student. Knows Python basics (loops, functions, lists),
+SQL basics (SELECT, WHERE, simple joins) and Excel (formulas, basic charts).
+Has not used pandas, Power BI, Tableau or window functions. No portfolio yet.
+Can study about 4 hours a day for the next 2 weeks.), write a 14-day study plan. High priority gaps come first. Each day: topic, what to study, one free resource type, and a small practice task. Day 14 is a mock interview and portfolio review.", agent="Study Plan Coach", status="completed", output="## Week 1 – Building the Core Data‑Engineering Toolkit  
+
+- **Day 1 – SQL GROUP BY fundamentals**  
+  *What to study:* GROUP BY syntax, aggregate functions (COUNT, SUM, AVG, MIN, MAX), HAVING clause.  
+  *Free resource:* **Khan Academy** – “Intro to SQL: Aggregation” video playlist (free).  
+  *Practice task:* Load `sales.csv` (provided below) into an SQLite database and write three queries:  
+  1. Total sales amount per `product_id`.  
+  2. Average quantity sold per `region`.  
+  3. List `product_id`s whose total sales exceed $10,000.
+
+- **Day 2 – GROUP BY with multiple columns & filtering**  
+  *What to study:* Grouping by more than one column, using HAVING for post‑aggregation filters, ordering results.  
+  *Free resource:* **Mode Analytics** – “SQL Tutorial: GROUP BY & HAVING” (interactive, free).  
+  *Practice task:* From the same `sales` table, produce a report of **monthly** total sales per `region` where the month’s total is > $5,000, sorted by month.
+
+- **Day 3 – Intro to Window Functions**  
+  *What to study:* Concept of window frames, `OVER()`, `PARTITION BY`, `ROW_NUMBER()`, `RANK()`.  
+  *Free resource:* **YouTube** – “SQL Window Functions – Basics” by *Data School* (free).  
+  *Practice task:* Write a query that adds a column `row_num` showing the row number of each transaction within its `product_id` partition ordered by `sale_date`.
+
+- **Day 4 – Advanced Window Functions**  
+  *What to study:* Cumulative aggregates (`SUM() OVER`), `LAG()` / `LEAD()`, handling NULLs.  
+  *Free resource:* **SQLBolt** – “Window Functions” interactive lessons (free).  
+  *Practice task:* Create a query that shows, for each transaction, the previous day’s `quantity` (using `LAG`) and a running total of `sales_amount` per `region`.
+
+- **Day 5 – Python + pandas: Getting Started**  
+  *What to study:* Installing pandas, `Series` vs `DataFrame`, reading CSV/Excel files, basic indexing.  
+  *Free resource:* **pandas documentation** – “10 Minutes to pandas” (free).  
+  *Practice task:* Load `sales.csv` into a DataFrame, display the first 5 rows, and print the column data types.
+
+- **Day 6 – Data Cleaning with pandas**  
+  *What to study:* Detecting & handling missing values (`isnull`, `fillna`), removing duplicates, type conversion.  
+  *Free resource:* **DataCamp** – “Cleaning Data with pandas” (first chapter free).  
+  *Practice task:* In the `sales` DataFrame, identify rows with missing `region` values, fill them with “Unknown”, and drop duplicate `transaction_id`s.
+
+- **Day 7 – Data Manipulation & Aggregation in pandas**  
+  *What to study:* `groupby`, aggregation (`agg`), merging/joining DataFrames, pivot tables.  
+  *Free resource:* **YouTube** – “pandas GroupBy & Merge” by *Corey Schafer* (free).  
+  *Practice task:*  
+  1. Compute total sales per `product_id`.  
+  2. Merge the result with a `products.csv` file (contains `product_id` and `category`).  
+  3. Pivot the merged data to show total sales per `category` per `region`.
+
+## Week 2 – Visualisation, Statistics & Communication  
+
+- **Day 8 – Power BI: Connecting & Simple Visuals**  
+  *What to study:* Importing CSV/Excel, data model view, creating bar/line charts, slicers.  
+  *Free resource:* **Microsoft Learn** – “Get started with Power BI Desktop” (free learning path).  
+  *Practice task:* Import the cleaned `sales` DataFrame (exported as CSV) into Power BI, build a dashboard with: total sales by month, sales by region, and a slicer for `product_category`.
+
+- **Day 9 – Power BI: DAX Basics**  
+  *What to study:* Calculated columns vs measures, common DAX functions (`SUMX`, `CALCULATE`, `FILTER`).  
+  *Free resource:* **SQLBI** – “DAX Basics” article series (free).  
+  *Practice task:* Add a DAX measure for **Year‑over‑Year growth** and display it in the dashboard created on Day 8.
+
+- **Day 10 – Tableau: Core Workflow**  
+  *What to study:* Connecting to data, creating worksheets, building dashboards, basic calculated fields.  
+  *Free resource:* **Tableau Public** – “Free Training Videos” (Intro to Tableau, free).  
+  *Practice task:* Replicate the Power BI dashboard in Tableau using the same `sales` CSV, focusing on a stacked bar chart of sales by `category` and a filter for `region`.
+
+- **Day 11 – Descriptive Statistics with Python**  
+  *What to study:* Mean, median, variance, standard deviation, quantiles, using `pandas` and `numpy`.  
+  *Free resource:* **Khan Academy** – “Statistics and probability” (relevant videos, free).  
+  *Practice task:* Compute and print the mean, variance, and standard deviation of `sales_amount` per `region` using pandas.
+
+- **Day 12 – Intro to Hypothesis Testing**  
+  *What to study:* Null vs alternative hypothesis, p‑value, t‑test (independent), chi‑square test for categorical data.  
+  *Free resource:* **StatQuest** – “Hypothesis Testing” YouTube playlist (free).  
+  *Practice task:*  
+  1. Test whether the average `sales_amount` differs between two regions (use `scipy.stats.ttest_ind`).  
+  2. Perform a chi‑square test to see if `product_category` distribution is independent of `region`.
+
+- **Day 13 – Communicating Data Insights**  
+  *What to study:* Structuring a short written report, storytelling with visuals, delivering a 5‑minute oral summary.  
+  *Free resource:* **Google’s “Data Storytelling” guide** (PDF, free).  
+  *Practice task:* Write a **300‑word** executive summary of the analysis you performed on Days 5‑12, embed two visualizations (one from Power BI, one from Tableau), and record a 2‑minute video explaining the key findings.
+
+- **Day 14 – Mock Interview & Portfolio Review**  
+  *What to study:* Common data‑analysis interview questions (SQL, pandas, statistics, BI), portfolio best practices (GitHub README, project screenshots).  
+  *Free resource:* **Pramp** – free mock data‑analysis interview platform (free).  
+  *Practice task:*  
+  1. Complete a 45‑minute mock interview on Pramp (focus on SQL window functions and pandas).  
+  2. Review your GitHub repo: add a polished README, include the three projects (SQL queries, pandas cleaning script, Power BI/Tableau dashboard) with screenshots and a brief description.  
+  3. Ask a peer or mentor for 5‑minute feedback on your presentation style and portfolio layout.  "

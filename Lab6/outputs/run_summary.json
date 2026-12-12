@@ -1,0 +1,32 @@
+{
+  "process": "sequential",
+  "model": "groq/openai/gpt-oss-120b",
+  "seconds": 8.1,
+  "usage_metrics": {
+    "total_tokens": 14565,
+    "prompt_tokens": 4548,
+    "cached_prompt_tokens": 0,
+    "completion_tokens": 10017,
+    "reasoning_tokens": 0,
+    "cache_creation_tokens": 0,
+    "successful_requests": 9
+  },
+  "tasks": [
+    {
+      "name": "Extract top skills",
+      "agent": "Job Market Analyst"
+    },
+    {
+      "name": "Find skill gaps",
+      "agent": "Skill Gap Advisor"
+    },
+    {
+      "name": "Write 2-week plan",
+      "agent": "Study Plan Coach"
+    }
+  ],
+  "plan_file": "riya_plan.md",
+  "log_file": "crew_log.txt",
+  "finished_at": "2026-12-12T03:34:29",
+  "final_answer_preview": "## Week\u202f1 \u2013 Building the Core Data\u2011Engineering Toolkit  \n\n- **Day\u202f1 \u2013 SQL\u202fGROUP\u202fBY fundamentals**  \n  *What to study:* GROUP\u202fBY syntax, aggregate functions (COUNT, SUM, AVG, MIN, MAX), HAVING clause.  \n  *Free resource:* **Khan Academy** \u2013 \u201cIntro to SQL: Aggregation\u201d video playlist (free).  \n  *Prac"
+}
