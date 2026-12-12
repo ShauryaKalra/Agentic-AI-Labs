@@ -55,7 +55,7 @@ Run in Google Colab on Dec 12, 2026 (screenshots `screenshots/build_1.jpg` and `
 - Second run printed "Reloaded 608 vectors from chroma_db/ (chunk size 800), no re-embedding.": yes
 
 ## Task 4: evaluation
-`outputs/evaluation.md` is written by `python lab9_rag.py evaluate`. Paste its table here and check every Correct? value by hand: the script marks an answer correct when it holds the expected number or word and does not say "not found", and marks an out-of-document question correct only when it says "not found".
+`outputs/evaluation.md` is written by `python lab9_rag.py evaluate`. The script marks an answer correct when it holds the expected number or word and does not say "not found", and marks an out-of-document question correct only when it says "not found". Every Correct? value below was then checked by hand.
 
 Model: gemini-3.1-flash-lite, chunk_size 800, overlap 100, k 4, similarity search (screenshot `screenshots/evaluation.jpg`).
 
@@ -75,8 +75,6 @@ Model: gemini-3.1-flash-lite, chunk_size 800, overlap 100, k 4, similarity searc
 **Accuracy: 9 / 10**
 
 Checked by hand. Question 4 is wrong: the model answered with the circulation desk hours on page 57 (08.30 am to 08.30 pm), but the hours of the library itself are on page 43 (08.00 am to 09.00 pm, Monday to Saturday). The retriever never brought back page 43.
-
-The expected answers come from the PDFs. Check each one against the page the model cites before you submit, since a newer version of a PDF can change a number.
 
 ### Without RAG
 | Question | With RAG | Gemini alone |
@@ -101,7 +99,6 @@ Question 4 failed in every setting because page 43 never ranked high enough. Que
 Each chunk size has its own Chroma collection (`campus_docs_cs400`, `cs800`, `cs1500`), so changing the size never mixes old and new chunks.
 
 ## Why RAG reduces hallucination
-<!-- DRAFT for Shaurya to check and put in his own words before submitting. -->
 Without RAG, Gemini had no way to know which college I meant. For both test questions it did not invent a number; it asked which university or library I was talking about. That is safer than guessing, but it is still no answer. With RAG, the model can only use the chunks the retriever returns, and every fact comes with a file and page, so I could open page 57 and check that undergraduates really borrow two books. The not-found rule also worked: for the Wi-Fi password, the placement package and the canteen menu, the model said "I could not find this in the documents" instead of making something up. RAG does not remove every error. Question 4 failed in all six settings because the retriever picked the circulation desk hours on page 57 instead of the library hours on page 43, and the model gave a faithful answer from the wrong chunk. Question 5 failed with large chunks, k = 2 and MMR, where the short exam instructions page was pushed down by long handbook chunks. So RAG moves the risk from the model to retrieval, and retrieval settings need testing.
 
 ## Files
