@@ -80,11 +80,11 @@ Filled in by `python lab10_prompts.py report` from `results.csv`, `human_scores.
 <!-- RESULTS_TABLE:START -->
 | Version | Technique | Auto-check pass rate | Avg human score (1-5) | Avg judge score (1-5) | Consistency across 3 runs |
 |---|---|---|---|---|---|
-| v1 | Baseline | not run yet | not scored yet | not scored yet | not run yet |
-| v2 | + Role and audience | not run yet | not scored yet | not scored yet | not run yet |
-| v3 | + Constraints and JSON schema | not run yet | not scored yet | not scored yet | not run yet |
-| v4 | + Few-shot example | not run yet | not scored yet | not scored yet | not run yet |
-| v5 | + Self-check | not run yet | not scored yet | not scored yet | not run yet |
+| v1 | Baseline | 0% (15 outputs) | not scored yet | 3.24 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v2 | + Role and audience | 0% (15 outputs) | not scored yet | 2.92 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v3 | + Constraints and JSON schema | 100% (15 outputs) | not scored yet | 4.52 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v4 | + Few-shot example | 100% (15 outputs) | not scored yet | 3.56 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v5 | + Self-check | 100% (15 outputs) | not scored yet | 4.12 | 5/5 topics same result in all 3 runs, spread 0.00 |
 <!-- RESULTS_TABLE:END -->
 
 ### Chart

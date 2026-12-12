@@ -1,0 +1,76 @@
+version,topic,run,valid_json,five_questions,four_options,one_answer,all_fields,code_fence,n_questions,checks_passed,passed
+v1,CrewAI sequential and hierarchical processes,1,False,False,False,False,False,False,0,0,False
+v1,CrewAI sequential and hierarchical processes,2,False,False,False,False,False,False,0,0,False
+v1,CrewAI sequential and hierarchical processes,3,False,False,False,False,False,False,0,0,False
+v1,"Behaviour trees: selectors, sequences and decorators",1,False,False,False,False,False,False,0,0,False
+v1,"Behaviour trees: selectors, sequences and decorators",2,False,False,False,False,False,False,0,0,False
+v1,"Behaviour trees: selectors, sequences and decorators",3,False,False,False,False,False,False,0,0,False
+v1,Retrieval-augmented generation (RAG) with a vector database,1,False,False,False,False,False,False,0,0,False
+v1,Retrieval-augmented generation (RAG) with a vector database,2,False,False,False,False,False,False,0,0,False
+v1,Retrieval-augmented generation (RAG) with a vector database,3,False,False,False,False,False,False,0,0,False
+v1,Control barrier functions for safe agent actions,1,False,False,False,False,False,False,0,0,False
+v1,Control barrier functions for safe agent actions,2,False,False,False,False,False,False,0,0,False
+v1,Control barrier functions for safe agent actions,3,False,False,False,False,False,False,0,0,False
+v1,Multi-agent group chat in AutoGen,1,False,False,False,False,False,False,0,0,False
+v1,Multi-agent group chat in AutoGen,2,False,False,False,False,False,False,0,0,False
+v1,Multi-agent group chat in AutoGen,3,False,False,False,False,False,False,0,0,False
+v2,CrewAI sequential and hierarchical processes,1,False,False,False,False,False,False,0,0,False
+v2,CrewAI sequential and hierarchical processes,2,False,False,False,False,False,False,0,0,False
+v2,CrewAI sequential and hierarchical processes,3,False,False,False,False,False,False,0,0,False
+v2,"Behaviour trees: selectors, sequences and decorators",1,False,False,False,False,False,False,0,0,False
+v2,"Behaviour trees: selectors, sequences and decorators",2,False,False,False,False,False,False,0,0,False
+v2,"Behaviour trees: selectors, sequences and decorators",3,False,False,False,False,False,False,0,0,False
+v2,Retrieval-augmented generation (RAG) with a vector database,1,False,False,False,False,False,False,0,0,False
+v2,Retrieval-augmented generation (RAG) with a vector database,2,False,False,False,False,False,False,0,0,False
+v2,Retrieval-augmented generation (RAG) with a vector database,3,False,False,False,False,False,False,0,0,False
+v2,Control barrier functions for safe agent actions,1,False,False,False,False,False,False,0,0,False
+v2,Control barrier functions for safe agent actions,2,False,False,False,False,False,False,0,0,False
+v2,Control barrier functions for safe agent actions,3,False,False,False,False,False,False,0,0,False
+v2,Multi-agent group chat in AutoGen,1,False,False,False,False,False,False,0,0,False
+v2,Multi-agent group chat in AutoGen,2,False,False,False,False,False,False,0,0,False
+v2,Multi-agent group chat in AutoGen,3,False,False,False,False,False,False,0,0,False
+v3,CrewAI sequential and hierarchical processes,1,True,True,True,True,True,False,5,5,True
+v3,CrewAI sequential and hierarchical processes,2,True,True,True,True,True,False,5,5,True
+v3,CrewAI sequential and hierarchical processes,3,True,True,True,True,True,False,5,5,True
+v3,"Behaviour trees: selectors, sequences and decorators",1,True,True,True,True,True,False,5,5,True
+v3,"Behaviour trees: selectors, sequences and decorators",2,True,True,True,True,True,False,5,5,True
+v3,"Behaviour trees: selectors, sequences and decorators",3,True,True,True,True,True,False,5,5,True
+v3,Retrieval-augmented generation (RAG) with a vector database,1,True,True,True,True,True,False,5,5,True
+v3,Retrieval-augmented generation (RAG) with a vector database,2,True,True,True,True,True,False,5,5,True
+v3,Retrieval-augmented generation (RAG) with a vector database,3,True,True,True,True,True,False,5,5,True
+v3,Control barrier functions for safe agent actions,1,True,True,True,True,True,False,5,5,True
+v3,Control barrier functions for safe agent actions,2,True,True,True,True,True,False,5,5,True
+v3,Control barrier functions for safe agent actions,3,True,True,True,True,True,False,5,5,True
+v3,Multi-agent group chat in AutoGen,1,True,True,True,True,True,False,5,5,True
+v3,Multi-agent group chat in AutoGen,2,True,True,True,True,True,False,5,5,True
+v3,Multi-agent group chat in AutoGen,3,True,True,True,True,True,False,5,5,True
+v4,CrewAI sequential and hierarchical processes,1,True,True,True,True,True,False,5,5,True
+v4,CrewAI sequential and hierarchical processes,2,True,True,True,True,True,False,5,5,True
+v4,CrewAI sequential and hierarchical processes,3,True,True,True,True,True,False,5,5,True
+v4,"Behaviour trees: selectors, sequences and decorators",1,True,True,True,True,True,False,5,5,True
+v4,"Behaviour trees: selectors, sequences and decorators",2,True,True,True,True,True,False,5,5,True
+v4,"Behaviour trees: selectors, sequences and decorators",3,True,True,True,True,True,False,5,5,True
+v4,Retrieval-augmented generation (RAG) with a vector database,1,True,True,True,True,True,False,5,5,True
+v4,Retrieval-augmented generation (RAG) with a vector database,2,True,True,True,True,True,False,5,5,True
+v4,Retrieval-augmented generation (RAG) with a vector database,3,True,True,True,True,True,False,5,5,True
+v4,Control barrier functions for safe agent actions,1,True,True,True,True,True,False,5,5,True
+v4,Control barrier functions for safe agent actions,2,True,True,True,True,True,False,5,5,True
+v4,Control barrier functions for safe agent actions,3,True,True,True,True,True,False,5,5,True
+v4,Multi-agent group chat in AutoGen,1,True,True,True,True,True,False,5,5,True
+v4,Multi-agent group chat in AutoGen,2,True,True,True,True,True,False,5,5,True
+v4,Multi-agent group chat in AutoGen,3,True,True,True,True,True,False,5,5,True
+v5,CrewAI sequential and hierarchical processes,1,True,True,True,True,True,False,5,5,True
+v5,CrewAI sequential and hierarchical processes,2,True,True,True,True,True,False,5,5,True
+v5,CrewAI sequential and hierarchical processes,3,True,True,True,True,True,False,5,5,True
+v5,"Behaviour trees: selectors, sequences and decorators",1,True,True,True,True,True,False,5,5,True
+v5,"Behaviour trees: selectors, sequences and decorators",2,True,True,True,True,True,False,5,5,True
+v5,"Behaviour trees: selectors, sequences and decorators",3,True,True,True,True,True,False,5,5,True
+v5,Retrieval-augmented generation (RAG) with a vector database,1,True,True,True,True,True,False,5,5,True
+v5,Retrieval-augmented generation (RAG) with a vector database,2,True,True,True,True,True,False,5,5,True
+v5,Retrieval-augmented generation (RAG) with a vector database,3,True,True,True,True,True,False,5,5,True
+v5,Control barrier functions for safe agent actions,1,True,True,True,True,True,False,5,5,True
+v5,Control barrier functions for safe agent actions,2,True,True,True,True,True,False,5,5,True
+v5,Control barrier functions for safe agent actions,3,True,True,True,True,True,False,5,5,True
+v5,Multi-agent group chat in AutoGen,1,True,True,True,True,True,False,5,5,True
+v5,Multi-agent group chat in AutoGen,2,True,True,True,True,True,False,5,5,True
+v5,Multi-agent group chat in AutoGen,3,True,True,True,True,True,False,5,5,True

@@ -1,26 +1,26 @@
 version,topic,run,correctness,distractors,clarity,difficulty,format,notes
-v1,CrewAI sequential and hierarchical processes,1,,,,,,
-v1,"Behaviour trees: selectors, sequences and decorators",1,,,,,,
-v1,Retrieval-augmented generation (RAG) with a vector database,1,,,,,,
-v1,Control barrier functions for safe agent actions,1,,,,,,
-v1,Multi-agent group chat in AutoGen,1,,,,,,
-v2,CrewAI sequential and hierarchical processes,1,,,,,,
-v2,"Behaviour trees: selectors, sequences and decorators",1,,,,,,
-v2,Retrieval-augmented generation (RAG) with a vector database,1,,,,,,
-v2,Control barrier functions for safe agent actions,1,,,,,,
-v2,Multi-agent group chat in AutoGen,1,,,,,,
-v3,CrewAI sequential and hierarchical processes,1,,,,,,
-v3,"Behaviour trees: selectors, sequences and decorators",1,,,,,,
-v3,Retrieval-augmented generation (RAG) with a vector database,1,,,,,,
-v3,Control barrier functions for safe agent actions,1,,,,,,
-v3,Multi-agent group chat in AutoGen,1,,,,,,
-v4,CrewAI sequential and hierarchical processes,1,,,,,,
-v4,"Behaviour trees: selectors, sequences and decorators",1,,,,,,
-v4,Retrieval-augmented generation (RAG) with a vector database,1,,,,,,
-v4,Control barrier functions for safe agent actions,1,,,,,,
-v4,Multi-agent group chat in AutoGen,1,,,,,,
-v5,CrewAI sequential and hierarchical processes,1,,,,,,
-v5,"Behaviour trees: selectors, sequences and decorators",1,,,,,,
-v5,Retrieval-augmented generation (RAG) with a vector database,1,,,,,,
-v5,Control barrier functions for safe agent actions,1,,,,,,
-v5,Multi-agent group chat in AutoGen,1,,,,,,
+v1,CrewAI sequential and hierarchical processes,1,2,3,3,1,1,"plain text quiz, no difficulty labels; root node and aggregation nodes are not real CrewAI ideas (it uses a manager agent)"
+v1,"Behaviour trees: selectors, sequences and decorators",1,3,4,4,1,1,"plain text; q2 says a sequence fails on Running, which is wrong (it returns Running)"
+v1,Retrieval-augmented generation (RAG) with a vector database,1,4,3,4,1,1,plain text table; q3 cosine is arguable since euclidean is also common; one-hot and huffman options are easy to rule out
+v1,Control barrier functions for safe agent actions,1,2,2,4,1,1,plain text; q2 options B and C say the same thing so two answers are right; q5 h(x) sign is flipped so the keyed meaning is wrong
+v1,Multi-agent group chat in AutoGen,1,3,3,4,1,1,plain text; q3 group_chat args are off and q4 is all of the above with a made up max_turns on the manager
+v2,CrewAI sequential and hierarchical processes,1,3,3,4,1,1,plain text; q3 code is not the real CrewAI API and q4 fallback sub-agents are not a CrewAI feature
+v2,"Behaviour trees: selectors, sequences and decorators",1,4,4,4,1,1,"plain text; answers fine, q5 depends on whether the repeater finishes in one tick"
+v2,Retrieval-augmented generation (RAG) with a vector database,1,5,3,3,1,1,"plain text; correct answers are bolded inside the options and q3 even says (Correct), so it gives the answers away"
+v2,Control barrier functions for safe agent actions,1,3,3,4,1,1,"plain text, very maths heavy; q2 A and B are the same condition; q4 uses a made up higher order form; q5 cause is a guess"
+v2,Multi-agent group chat in AutoGen,1,4,3,4,1,1,"plain text with 5 options (A to E); speaker_selection is passed to the manager in q3, which is not how AutoGen does it"
+v3,CrewAI sequential and hierarchical processes,1,1,3,4,4,5,"valid JSON but almost every answer is a made up CrewAI feature (sub_crew, RouterAgent, continue_on_error, parallel=True)"
+v3,"Behaviour trees: selectors, sequences and decorators",1,5,4,5,4,5,all answers right; q4 repeat until success is labelled hard but is easy
+v3,Retrieval-augmented generation (RAG) with a vector database,1,4,4,5,4,5,"good quiz; q2 reranking for factual reliability is a stretch, q4 copy mechanism is arguable"
+v3,Control barrier functions for safe agent actions,1,5,5,5,5,5,"every answer right, distractors are real sign and inequality mistakes, good difficulty mix"
+v3,Multi-agent group chat in AutoGen,1,1,2,3,4,5,"q1 key is max_turns but AutoGen group chat uses max_round; routing policy, group_chat decorator and broadcast mode are invented"
+v4,CrewAI sequential and hierarchical processes,1,2,3,4,3,5,"task graph, callback, and recovery_subcrew are invented; only q3 and q4 hold up"
+v4,"Behaviour trees: selectors, sequences and decorators",1,3,3,5,4,5,"q3 key Limiter is arguable, a retry or repeater fits better, so two defensible answers"
+v4,Retrieval-augmented generation (RAG) with a vector database,1,5,3,5,4,5,answers right but distractors like gradient descent and pasting the whole index are silly; q3 labelled hard is easy
+v4,Control barrier functions for safe agent actions,1,3,3,4,4,5,"q2 is wrong: h=1-x gives u <= 1-x, which is not among the options, and the explanation contradicts itself"
+v4,Multi-agent group chat in AutoGen,1,2,3,4,3,5,add_participant and send_message exclude are not real AutoGen methods; q2 says max_rounds instead of max_round
+v5,CrewAI sequential and hierarchical processes,1,1,2,4,4,5,"every answer is an invented CrewAI feature (TaskScheduler, output_to_child, parallel mode, if block)"
+v5,"Behaviour trees: selectors, sequences and decorators",1,4,4,4,5,5,answers right; q4 mixes up ticks and executions so the wording is unclear
+v5,Retrieval-augmented generation (RAG) with a vector database,1,3,4,5,4,5,"q4 key is off: RAG training uses the normal token loss over retrieved docs, it does not weight copied tokens"
+v5,Control barrier functions for safe agent actions,1,4,4,3,4,5,q1 leaves out the control term g(x)u; broken symbols in q2 and q3 where x dot should be
+v5,Multi-agent group chat in AutoGen,1,1,2,4,3,5,"all invented AutoGen APIs (AutoGenGroupChat, target field, chat.run, stop_condition); real ones are GroupChat, max_round, is_termination_msg"
