@@ -204,6 +204,15 @@ def run_questions(chain, questions: list[dict], pause: float = 4.0, verbose: boo
     return rows
 
 
+def text_of(content) -> str:
+    """Some Gemini models return a list of parts instead of a string; keep only the text."""
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "".join(p.get("text", "") if isinstance(p, dict) else str(p) for p in content)
+    return str(content)
+
+
 def cell(text: str, n: int = 180) -> str:
     text = " ".join(str(text).split()).replace("|", "/")
     return text if len(text) <= n else text[:n - 3] + "..."
@@ -220,8 +229,7 @@ def evaluate(pause: float) -> None:
     no_rag = []
     for qid in (1, 4):
         q = next(x for x in load_questions() if x["id"] == qid)
-        reply = llm.invoke(q["question"]).content
-        reply = reply if isinstance(reply, str) else str(reply)
+        reply = text_of(llm.invoke(q["question"]).content)
         no_rag.append({"question": q["question"], "expected": q["expected"], "llm_only": reply.strip()})
         time.sleep(pause)
 

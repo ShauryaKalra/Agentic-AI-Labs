@@ -10,9 +10,10 @@ The same tasks run twice:
     2. Process.hierarchical : a Placement Officer (manager) decides which agent
                               does each task and reviews the result.
 
-The model is llama3.2 running locally in Ollama, so no API key is needed.
+Model: Groq (llama-3.3-70b-versatile) when GROQ_API_KEY is set, for example in
+Colab; otherwise llama3.2 running locally in Ollama, with no key needed.
 
-Run (Ollama must be running and `ollama pull llama3.2` done once):
+Run (with GROQ_API_KEY set, or with Ollama running and `ollama pull llama3.2` done once):
     python lab6_crew.py                    # sequential, then hierarchical
     python lab6_crew.py --process sequential
     python lab6_crew.py --process hierarchical
@@ -63,7 +64,14 @@ Can study about 4 hours a day for the next 2 weeks."""
 
 
 def make_llm() -> LLM:
-    """The local model. Override with OLLAMA_MODEL=... if you pulled another one."""
+    """Groq if GROQ_API_KEY is set (works in Colab), otherwise llama3.2 in local Ollama.
+
+    GROQ_MODEL picks the Groq model (default llama-3.3-70b-versatile).
+    OLLAMA_MODEL picks the local model if you pulled another one.
+    """
+    if os.getenv("GROQ_API_KEY"):
+        model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        return LLM(model=f"groq/{model}", api_key=os.environ["GROQ_API_KEY"], temperature=0.3)
     model = os.getenv("OLLAMA_MODEL", "llama3.2")
     # temperature 0.3: mostly steady answers, still a little variety in wording
     return LLM(model=f"ollama/{model}", base_url="http://localhost:11434", temperature=0.3)
@@ -265,6 +273,7 @@ def run(process: Process) -> dict:
 
     summary = {
         "process": process.value,
+        "model": agents["coach"].llm.model,
         "seconds": seconds,
         "usage_metrics": metrics,
         "tasks": [{"name": t.name, "agent": (t.output.agent if t.output else None)} for t in tasks],
@@ -279,7 +288,7 @@ def run(process: Process) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Placement preparation crew (CrewAI + Ollama)")
+    parser = argparse.ArgumentParser(description="Placement preparation crew (CrewAI on Groq or Ollama)")
     parser.add_argument("--process", choices=["sequential", "hierarchical", "both"], default="both")
     args = parser.parse_args()
     os.chdir(HERE)  # so outputs/ is created next to this file wherever you run it from
