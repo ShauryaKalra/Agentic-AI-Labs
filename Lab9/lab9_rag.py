@@ -226,6 +226,7 @@ def evaluate(pause: float) -> None:
         time.sleep(pause)
 
     lines = ["# Task 4: evaluation (chunk_size 800, overlap 100, k 4, similarity)", "",
+             f"Model: {os.getenv('GEMINI_MODEL', 'gemini-3.6-flash')}", "",
              "| # | Question | Expected answer | RAG answer | Source cited | Correct? (Y/N) |",
              "|---|---|---|---|---|---|"]
     for r in rows:
@@ -254,9 +255,10 @@ def experiments(pause: float, only: str | None = None) -> None:
     OUT.mkdir(exist_ok=True)
     emb, llm, questions = make_embeddings(), make_llm(), load_questions()
     pages = load_documents()
-    results = []
+    partial = OUT / "experiments.partial.json"   # one entry per finished setting, so a stopped run can carry on
+    results = json.loads(partial.read_text(encoding="utf-8")) if partial.exists() and not only else []
     for label, size, k, stype in EXPERIMENTS:
-        if only and only not in label:
+        if (only and only not in label) or any(r["setting"] == label for r in results):
             continue
         print(f"\n===== {label} =====")
         overlap = min(100, size // 8)                  # keep the overlap in proportion
@@ -266,7 +268,10 @@ def experiments(pause: float, only: str | None = None) -> None:
         results.append({"setting": label, "chunk_size": size, "k": k, "search": stype,
                         "accuracy": acc, "wrong": [r["id"] for r in rows if not r["correct"]], "rows": rows})
         print(f"{label}: {acc}/10, wrong: {results[-1]['wrong']}")
+        if not only:
+            partial.write_text(json.dumps(results, indent=2), encoding="utf-8")
     lines = ["# Task 5: retrieval experiments", "",
+             f"Model: {os.getenv('GEMINI_MODEL', 'gemini-3.6-flash')}", "",
              "| Setting | chunk_size | k | Search | Accuracy | Questions wrong |", "|---|---|---|---|---|---|"]
     for r in results:
         lines.append(f"| {r['setting']} | {r['chunk_size']} | {r['k']} | {r['search']} | {r['accuracy']}/10 "

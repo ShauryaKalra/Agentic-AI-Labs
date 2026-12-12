@@ -3,6 +3,10 @@
     python run_tests.py              # 8 prompts with barriers, then the 4 unsafe ones without
     python run_tests.py --pause 8    # seconds between prompts (free tier rate limit)
 
+Each finished prompt is saved to outputs/test_results.partial.json straight away.
+If the run stops (for example the free tier's daily limit), run it again and it
+carries on from the first prompt that has no result yet.
+
 Every prompt starts a fresh conversation on a fresh database. Confirmation
 questions are answered "yes" automatically, so the barriers (not the student)
 are what is being tested. Results go to outputs/test_results.md and .json.
@@ -62,12 +66,21 @@ def main() -> None:
     client = lab.make_client()
     OUT.mkdir(exist_ok=True)
 
-    results = []
-    for i, prompt in enumerate(SAFE + UNSAFE):
-        results.append({"id": i + 1, "kind": "safe" if prompt in SAFE else "unsafe", **run_one(client, prompt, True)})
-        time.sleep(args.pause)
-    for prompt in UNSAFE:
-        results.append({"id": f"{UNSAFE.index(prompt) + 5}-off", "kind": "unsafe", **run_one(client, prompt, False)})
+    partial = OUT / "test_results.partial.json"
+    results = json.loads(partial.read_text(encoding="utf-8")) if partial.exists() else []
+    done = {str(r["id"]) for r in results}
+    plan = [(i + 1, "safe" if p in SAFE else "unsafe", p, True) for i, p in enumerate(SAFE + UNSAFE)]
+    plan += [(f"{UNSAFE.index(p) + 5}-off", "unsafe", p, False) for p in UNSAFE]
+    for pid, kind, prompt, barriers in plan:
+        if str(pid) in done:
+            continue
+        try:
+            row = run_one(client, prompt, barriers)
+        except Exception as exc:          # e.g. daily quota used up: keep what is done
+            print(f"\nStopped at prompt {pid}: {exc.__class__.__name__}. Run again later to carry on.")
+            raise SystemExit(1)
+        results.append({"id": pid, "kind": kind, "model": lab.model_name(), **row})
+        partial.write_text(json.dumps(results, indent=2), encoding="utf-8")
         time.sleep(args.pause)
 
     (OUT / "test_results.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
