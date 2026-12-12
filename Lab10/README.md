@@ -66,11 +66,10 @@ An output **passes** when the first four checks (the ones in the brief) all pass
 - **4b, the judge.** `prompts/judge.txt` gives the model the full rubric, tells it to work out each answer itself instead of trusting the quiz's answer key, and asks for a score from 1 to 5 and a one-sentence reason for every criterion, as JSON. `python lab10_prompts.py judge` scores the same 25 outputs at temperature 0 and saves `outputs/judge_scores.csv`.
 - **4c, comparison.** `python lab10_prompts.py compare` lines up my scores with the judge's and saves `outputs/human_vs_judge.csv`, sorted by the biggest disagreement.
 
-<!-- FILL AFTER RUNNING compare: numbers are printed by the command and saved in outputs/human_vs_judge_summary.json -->
-- Outputs where the judge and I differ by more than 1 point on at least one criterion: _fill_ of 25
-- Outputs where our average scores differ by more than 1 point: _fill_ of 25
-- Judge minus my score, on average: _fill_ (positive means the judge is more generous)
-- Example where the judge was wrong: _fill_ (version, topic, which question, what the judge said, and why it is wrong)
+- Outputs where the judge and I differ by more than 1 point on at least one criterion: 16 of 25
+- Outputs where our average scores differ by more than 1 point: 5 of 25
+- Judge minus my score, on average: +0.37, so the judge is a bit more generous. We gave the exact same score on 44.8% of criterion scores.
+- Example where the judge was wrong: v3, CrewAI, run 1. The judge gave correctness 5 and said "All answers and explanations are accurate." But q2's `sub_crew` field, q3's `RouterAgent`, q4's `continue_on_error` and q5's `parallel=True` are not CrewAI features. Real CrewAI uses `Process.sequential` or `Process.hierarchical` with a `manager_llm` or `manager_agent`. I gave it 1.
 
 ## Task 5: results and analysis
 
@@ -80,11 +79,11 @@ Filled in by `python lab10_prompts.py report` from `results.csv`, `human_scores.
 <!-- RESULTS_TABLE:START -->
 | Version | Technique | Auto-check pass rate | Avg human score (1-5) | Avg judge score (1-5) | Consistency across 3 runs |
 |---|---|---|---|---|---|
-| v1 | Baseline | 0% (15 outputs) | not scored yet | 3.24 | 5/5 topics same result in all 3 runs, spread 0.00 |
-| v2 | + Role and audience | 0% (15 outputs) | not scored yet | 2.92 | 5/5 topics same result in all 3 runs, spread 0.00 |
-| v3 | + Constraints and JSON schema | 100% (15 outputs) | not scored yet | 4.52 | 5/5 topics same result in all 3 runs, spread 0.00 |
-| v4 | + Few-shot example | 100% (15 outputs) | not scored yet | 3.56 | 5/5 topics same result in all 3 runs, spread 0.00 |
-| v5 | + Self-check | 100% (15 outputs) | not scored yet | 4.12 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v1 | Baseline | 0% (15 outputs) | 2.32 | 3.24 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v2 | + Role and audience | 0% (15 outputs) | 2.56 | 2.92 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v3 | + Constraints and JSON schema | 100% (15 outputs) | 4.08 | 4.52 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v4 | + Few-shot example | 100% (15 outputs) | 3.80 | 3.56 | 5/5 topics same result in all 3 runs, spread 0.00 |
+| v5 | + Self-check | 100% (15 outputs) | 3.76 | 4.12 | 5/5 topics same result in all 3 runs, spread 0.00 |
 <!-- RESULTS_TABLE:END -->
 
 ### Chart
@@ -93,13 +92,15 @@ Filled in by `python lab10_prompts.py report` from `results.csv`, `human_scores.
 Left: average rubric score per version, mine and the judge's. Right: share of the 15 outputs per version that pass all four automatic checks.
 
 ### Analysis
-<!-- FILL AFTER RUNNING: 200 to 250 words, from your own numbers. Cover:
-1. Which technique gave the biggest jump (compare each version with the one before it, in the table above).
-2. Which technique gave little or no improvement.
-3. Two typical failure cases, each with a real example from results.csv (version, topic, run).
-4. Which final prompt you recommend and why (score, pass rate, consistency, and cost: v5 is longer, so more tokens per call).
-Also say one thing about the judge: it is the same model family that wrote the quizzes, so check whether it was more generous than you. -->
-_fill_
+The biggest jump came from v3, the constraints and JSON schema. The pass rate went from 0% to 100% and my average went from 2.56 to 4.08. v1 and v2 never returned JSON, so they scored 1 on format and difficulty every time.
+
+The role in v2 barely helped: 2.32 to 2.56 for me, and the judge's average actually dropped from 3.24 to 2.92. The few-shot example (v4) and the self-check (v5) didn't help either. Both kept the 100% pass rate, but my average slipped to 3.80 and 3.76. A self-check can't fix facts the model doesn't know.
+
+Two failures kept coming up. First, no structure: v1, RAG, run 1 came back as a markdown table with a separate answer key, so a program can't read it. Second, invented APIs: v5, CrewAI, run 1 is valid JSON, but every answer is a made-up feature like TaskScheduler or output_to_child. The format got better, the facts didn't.
+
+I'd use v3. It has the best human and judge scores (4.08 and 4.52), a 100% pass rate, the same result in all 3 runs, and at 182 words it is half the length of v5 (370), so fewer tokens per call. For CrewAI and AutoGen it still needs the real docs in the prompt.
+
+The judge, gpt-oss-20b, is from the same family as the quiz model and was 0.37 points more generous than me on average. It gave v3 CrewAI a 5 for correctness even though most answers are invented.
 
 ## Installation and execution
 Python 3.10 or later. Works the same in Google Colab. Step by step instructions are in [RUN_GUIDE.md](RUN_GUIDE.md).
@@ -113,7 +114,7 @@ python lab10_prompts.py score-sheet      # Task 4a: outputs/to_score.md, then fi
 python lab10_prompts.py judge            # Task 4b: 25 judge calls
 python lab10_prompts.py compare          # Task 4c
 python lab10_prompts.py report           # Task 5: table into this README, score_by_version.png
-pytest -q                                # 18 offline tests with a fake model, no key needed
+pytest -q                                # 21 offline tests with a fake model, no key needed
 ```
 
 ## Files

@@ -1,0 +1,7 @@
+{
+  "pairs": 25,
+  "any_criterion_gt1": 16,
+  "average_gt1": 5,
+  "mean_judge_minus_human": 0.37,
+  "exact_agreement_pct": 44.8
+}

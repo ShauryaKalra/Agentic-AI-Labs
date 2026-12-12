@@ -1,0 +1,6 @@
+version,technique,outputs,pass_rate,topics_same_all_runs,topics_with_all_runs,check_spread,avg_human,avg_judge
+v1,Baseline,15,0.0,5,5,0.0,2.32,3.24
+v2,+ Role and audience,15,0.0,5,5,0.0,2.56,2.92
+v3,+ Constraints and JSON schema,15,100.0,5,5,0.0,4.08,4.52
+v4,+ Few-shot example,15,100.0,5,5,0.0,3.8,3.56
+v5,+ Self-check,15,100.0,5,5,0.0,3.76,4.12
