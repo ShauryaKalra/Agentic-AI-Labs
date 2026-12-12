@@ -86,9 +86,9 @@ Both runs: Google Colab, user `root`, 12 Dec 2026, model `groq/openai/gpt-oss-12
 | Process | Time (s) | Total tokens | Requests | Plan file | Notes |
 |---|---|---|---|---|---|
 | Sequential | 8.1 | 14,565 | 9 | `outputs/riya_plan.md` | Each worker did its own task. Words per task: 71, 243, 875 |
-| Hierarchical | 43.6 | 75,176 | 42 | `outputs/riya_plan_hierarchical.md` | Placement Officer delegated 6 times. One 27 s wait for the Groq rate limit. Words per task: 96, 276, 1063 |
+| Hierarchical | 43.6 | 75,176 | 42 | `outputs/riya_plan_hierarchical.md` | Placement Officer delegated 3 times, once per task, and sent nothing back for a redo. One 27 s wait for the Groq rate limit. Words per task: 96, 276, 1063 |
 
-`task_callback` reports "finished by Placement Officer" for every hierarchical task, because CrewAI records the manager as the agent of each task. The delegation shows in `outputs/crew_verbose_hierarchical.txt` as `Tool: delegate_work_to_coworker` lines followed by the worker's name.
+`task_callback` reports "finished by Placement Officer" for every hierarchical task, because CrewAI records the manager as the agent of each task. The delegation shows in `outputs/crew_verbose_hierarchical.txt` as `Tool: delegate_work_to_coworker` lines followed by the worker's name (each call prints the line twice, when it starts and when it completes).
 
 ### Screenshots
 Each screenshot shows `whoami` (root, the Colab user) and the date.
@@ -98,11 +98,9 @@ Each screenshot shows `whoami` (root, the Colab user) and the date.
 - `screenshots/hierarchical_plan.jpg`: hierarchical run summary and the start of its plan
 
 ## Comparison of the two processes
-<!-- DRAFT for Shaurya to check and put in your own words before submitting -->
-Both processes produced a full 14-day plan with the high-priority gaps first and a mock interview on Day 14. The sequential run was much cheaper: 8.1 seconds and 14,565 tokens against 43.6 seconds and 75,176 tokens for the hierarchical run, about five times the tokens. The extra cost comes from the manager. It reads each task, writes a brief for a worker, reads the answer and checks it, so every task needs several more model calls (42 requests against 9). The hierarchical plan was more practical. It used real sample datasets (Chinook and Titanic), added a mini-project and a GitHub portfolio day, and put the BI tool in the high-priority group. It also made one mistake: the manager marked communication as "already has" although the profile says nothing about it, so the plan has no communication practice. The sequential plan kept communication and gave statistics two days. Delegation was visible in the verbose log as six "delegate work to coworker" calls. In my first hierarchical run the manager wrote every answer itself, and it only delegated after its backstory told it to.
+Both processes produced a full 14-day plan with the high-priority gaps first and a mock interview on Day 14. The sequential run was much cheaper: 8.1 seconds and 14,565 tokens against 43.6 seconds and 75,176 tokens for the hierarchical run, about five times the tokens. The extra cost comes from the manager. It reads each task, writes a brief for a worker, reads the answer and checks it, so every task needs several more model calls (42 requests against 9). The hierarchical plan was more practical. It used real sample datasets (Chinook and Titanic), added a mini-project and a GitHub portfolio day, and put the BI tool in the high-priority group. It also had one mistake: the Skill Gap Advisor marked communication as "already has" although the profile says nothing about it, the manager accepted that without checking, and the plan has no communication practice. The sequential plan kept communication and gave statistics two days. Delegation was visible in the verbose log as three "delegate work to coworker" calls, one for each task. In my first hierarchical run the manager wrote every answer itself, and it only delegated after its backstory told it to.
 
 ## Learnings
-<!-- DRAFT for Shaurya to check -->
 - A manager agent does not delegate just because the process is hierarchical. It answered all three tasks itself until its backstory told it to use the delegate tool for every task.
 - Hierarchical runs cost far more tokens, so on a free API tier they hit rate limits. Capping answer length and waiting on a rate-limit error made the run finish.
 - Hosted model lists change. Groq had removed the model I planned to use, so the model name should be a setting, not fixed in the code.
