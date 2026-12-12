@@ -10,7 +10,7 @@ The same tasks run twice:
     2. Process.hierarchical : a Placement Officer (manager) decides which agent
                               does each task and reviews the result.
 
-Model: Groq (llama-3.3-70b-versatile) when GROQ_API_KEY is set, for example in
+Model: Groq (openai/gpt-oss-120b) when GROQ_API_KEY is set, for example in
 Colab; otherwise llama3.2 running locally in Ollama, with no key needed.
 
 Run (with GROQ_API_KEY set, or with Ollama running and `ollama pull llama3.2` done once):
@@ -66,11 +66,11 @@ Can study about 4 hours a day for the next 2 weeks."""
 def make_llm() -> LLM:
     """Groq if GROQ_API_KEY is set (works in Colab), otherwise llama3.2 in local Ollama.
 
-    GROQ_MODEL picks the Groq model (default llama-3.3-70b-versatile).
+    GROQ_MODEL picks the Groq model (default openai/gpt-oss-120b).
     OLLAMA_MODEL picks the local model if you pulled another one.
     """
     if os.getenv("GROQ_API_KEY"):
-        model = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+        model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         return LLM(model=f"groq/{model}", api_key=os.environ["GROQ_API_KEY"], temperature=0.3)
     model = os.getenv("OLLAMA_MODEL", "llama3.2")
     # temperature 0.3: mostly steady answers, still a little variety in wording
